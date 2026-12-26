@@ -1,0 +1,21 @@
+# Design Skills
+
+A collection of website design systems packaged as reusable agent skills. Each skill pairs practical design rules with the tokens and component examples behind them. Use a skill to build a new interface in a familiar visual style or review an existing one for consistency.
+
+## Collection
+
+| Skill | Source | Visual language | References |
+| --- | --- | --- | --- |
+| [Movavika](movavika-design/SKILL.md) | [Homepage](https://www.movavika.ru/) | Wide display headings, blue and green actions, rounded panels, flat cards | [Design report](movavika-design/references/movavika-ru-design-language.md) · [HTML preview](movavika-design/references/movavika-ru-preview.html) · [All exports](movavika-design/references/) |
+
+## Use a skill
+
+Point your agent to the skill's `SKILL.md` and describe the interface, target framework, and content. For example:
+
+> Use movavika-design/SKILL.md to build a responsive product card in React. Use the React theme for spacing and colors. Include a primary download button and a secondary purchase action.
+
+For a visual reference, open the HTML preview locally. For implementation, choose the export that fits your project, such as CSS custom properties, Tailwind, React, shadcn/ui, DTCG tokens, or Figma variables.
+
+## Add a design
+
+Give the agent a public URL and a skill name. The [collection instructions](AGENTS.md) describe how to extract the page, check the exports, and add the skill to this table.
