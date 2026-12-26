@@ -1,0 +1,33 @@
+{
+  "tone": "neutral",
+  "pronoun": "third-person",
+  "headingStyle": "Sentence case",
+  "headingLengthClass": "tight",
+  "ctaVerbs": [],
+  "buttonPatterns": [
+    {
+      "value": "да",
+      "count": 1
+    },
+    {
+      "value": "нет",
+      "count": 1
+    }
+  ],
+  "sampleHeadings": [
+    "SIELOM.WEB — студенческое веб-сообщество",
+    "Наша команда",
+    "Диана",
+    "Богдан",
+    "Антон",
+    "SIELOM.WEB — студенческое веб-сообщество",
+    "Наша команда",
+    "Диана",
+    "Богдан",
+    "Антон"
+  ],
+  "stats": {
+    "buttons": 2,
+    "headings": 17
+  }
+}

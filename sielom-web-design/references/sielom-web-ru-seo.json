@@ -1,0 +1,52 @@
+{
+  "openGraph": {
+    "type": "website",
+    "locale": "ru_RU",
+    "site_name": "SIELOM.WEB",
+    "title": "Главная - SIELOM.WEB",
+    "description": "SIELOM.WEB — студенческое сообщество веб-разработчиков при СИЭУиП: портфолио, участия, команда и проекты.",
+    "url": "https://sielom-web.ru/",
+    "image": "https://sielom-web.ru/images/hero.png"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Главная - SIELOM.WEB",
+    "description": "SIELOM.WEB — студенческое сообщество веб-разработчиков при СИЭУиП: портфолио, участия, команда и проекты.",
+    "image": "https://sielom-web.ru/images/hero.png"
+  },
+  "description": "SIELOM.WEB — студенческое сообщество веб-разработчиков при СИЭУиП: портфолио, участия, команда и проекты.",
+  "canonical": null,
+  "themeColor": null,
+  "viewport": "width=device-width, initial-scale=1.0",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://sielom-web.ru/images/icon.png",
+      "sizes": "",
+      "type": "image/png"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://sielom-web.ru/images/icon.png",
+      "sizes": "",
+      "type": ""
+    }
+  ],
+  "manifest": null,
+  "structuredData": [
+    {
+      "type": "Thing",
+      "name": null,
+      "sample": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"SIELOM.WEB\",\"url\":\"https://sielom-web.ru\"},{}]}"
+    }
+  ],
+  "score": {
+    "hasOg": true,
+    "hasTwitter": true,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": false
+  }
+}

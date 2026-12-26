@@ -1,0 +1,272 @@
+{
+  "pageIntent": {
+    "type": "landing",
+    "confidence": 0.75,
+    "path": "/",
+    "title": "Главная - SIELOM.WEB",
+    "description": "SIELOM.WEB — студенческое сообщество веб-разработчиков при СИЭУиП: портфолио, участия, команда и проекты.",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "landing",
+        "weight": 0.45,
+        "detail": "root-path"
+      },
+      {
+        "kind": "shape",
+        "type": "landing",
+        "weight": 0.3,
+        "detail": "features+hero+footer"
+      }
+    ],
+    "alternates": [],
+    "needsSmart": false
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 16,
+          "w": 1280,
+          "h": 82
+        },
+        "buttonCount": 3,
+        "cardCount": 6,
+        "slots": {
+          "ctaCount": 3,
+          "lede": "Главная\nО нас\nПортфолио\nУчастия\nКоманда\nКонтакты"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 336.1875,
+          "y": 36,
+          "w": 767.8125,
+          "h": 42
+        },
+        "buttonCount": 2,
+        "cardCount": 6,
+        "slots": {
+          "ctaCount": 2,
+          "lede": "Главная\nО нас\nПортфолио\nУчастия\nКоманда\nКонтакты"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "SIELOM.WEB — студенческое веб-сообщество",
+        "bounds": {
+          "x": 0,
+          "y": 98,
+          "w": 1280,
+          "h": 1935.03125
+        },
+        "buttonCount": 23,
+        "cardCount": 16,
+        "slots": {
+          "heading": "SIELOM.WEB — студенческое веб-сообщество",
+          "subheadings": [
+            "Наша команда",
+            "Диана",
+            "Богдан",
+            "Антон"
+          ],
+          "ctaCount": 23
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 3,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.85,
+        "heading": "SIELOM.WEB — студенческое веб-сообщество",
+        "bounds": {
+          "x": 0,
+          "y": 98,
+          "w": 1280,
+          "h": 714.421875
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "heading": "SIELOM.WEB — студенческое веб-сообщество",
+          "ctaCount": 2
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Наша команда",
+        "bounds": {
+          "x": 0,
+          "y": 812.421875,
+          "w": 1280,
+          "h": 482.265625
+        },
+        "buttonCount": 16,
+        "cardCount": 16,
+        "slots": {
+          "heading": "Наша команда",
+          "subheadings": [
+            "Диана",
+            "Богдан",
+            "Антон",
+            "Павел"
+          ],
+          "ctaCount": 16
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Портфолио команды только начинается",
+        "bounds": {
+          "x": 0,
+          "y": 1772.203125,
+          "w": 1280,
+          "h": 260.828125
+        },
+        "buttonCount": 2,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Портфолио команды только начинается",
+          "ctaCount": 2
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "Мы представляем проекты и учимся работать публично",
+        "bounds": {
+          "x": 0,
+          "y": 1294.6875,
+          "w": 1280,
+          "h": 477.515625
+        },
+        "buttonCount": 3,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Мы представляем проекты и учимся работать публично",
+          "ctaCount": 3
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": "Навигация",
+        "bounds": {
+          "x": 0,
+          "y": 2033.03125,
+          "w": 1280,
+          "h": 428.234375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Навигация",
+          "subheadings": [
+            "Обратная связь",
+            "Контакты",
+            "Социальные сети"
+          ],
+          "lede": "Навигация\nГлавная\nО нас\nПортфолио\nУчастия\nКоманда\nКонтакты\nОбратная связь\nСвязаться с нами\nЗадать вопрос\nОставить отзыв\nКонтакты\nsielom.web@yandex.com\nСоциальные сети\nВКонтакте\nMAX"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 8,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 107,
+          "y": 2236.890625,
+          "w": 321.203125,
+          "h": 79.578125
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Главная\nО нас\nПортфолио\nУчастия\nКоманда\nКонтакты"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 9,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 479.390625,
+          "y": 2171.21875,
+          "w": 321.203125,
+          "h": 83.578125
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Связаться с нами\nЗадать вопрос\nОставить отзыв"
+        },
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 4,
+      "content": 3,
+      "hero": 2,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "content",
+      "hero",
+      "content",
+      "hero",
+      "content",
+      "footer",
+      "nav",
+      "nav"
+    ]
+  }
+}

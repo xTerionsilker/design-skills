@@ -1,0 +1,19 @@
+Build a landing page with this exact visual language.
+COLORS:
+  #111111
+  #ffffff
+  #000000
+  #2c68f0
+  #444444
+  #a9bddf
+FONTS: Montserrat, Caveat
+SPACING: 4, 8, 12, 16, 24, 28, 32, 36
+RADIUS: 6, 12, 20, 23, 50, 64
+SHADOWS: rgb(255, 255, 255) 0px 0px 0px 4px, rgb(17, 17, 17) 0px 0px 0px 6px | rgb(17, 17, 17) 2px 2px 0px 0px | rgb(17, 17, 17) 3px 4px 0px 0px
+MATERIAL LANGUAGE: flat
+VOICE: Tone: neutral · Headings: Sentence case
+SECTIONS (in order):
+- hero — heading: "SIELOM.WEB — студенческое веб-сообщество"
+- hero — heading: "Мы представляем проекты и учимся работать публично"
+- footer — heading: "Навигация"
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

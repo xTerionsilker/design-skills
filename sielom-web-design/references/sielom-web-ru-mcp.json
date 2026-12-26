@@ -1,0 +1,404 @@
+{
+  "colors": {
+    "all": [
+      {
+        "hex": "#111111",
+        "rgb": {
+          "r": 17,
+          "g": 17,
+          "b": 17,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 7
+        },
+        "count": 646,
+        "areaShare": 0.266,
+        "contexts": [
+          "text",
+          "border",
+          "background"
+        ]
+      },
+      {
+        "hex": "#ffffff",
+        "rgb": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 100
+        },
+        "count": 67,
+        "areaShare": 0.734,
+        "contexts": [
+          "background",
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#000000",
+        "rgb": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 0
+        },
+        "count": 56,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#2c68f0",
+        "rgb": {
+          "r": 44,
+          "g": 104,
+          "b": 240,
+          "a": 1
+        },
+        "hsl": {
+          "h": 222,
+          "s": 87,
+          "l": 56
+        },
+        "count": 17,
+        "areaShare": 0,
+        "contexts": [
+          "background"
+        ]
+      },
+      {
+        "hex": "#444444",
+        "rgb": {
+          "r": 68,
+          "g": 68,
+          "b": 68,
+          "a": 1
+        },
+        "hsl": {
+          "h": 0,
+          "s": 0,
+          "l": 27
+        },
+        "count": 4,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      },
+      {
+        "hex": "#a9bddf",
+        "rgb": {
+          "r": 169,
+          "g": 189,
+          "b": 223,
+          "a": 1
+        },
+        "hsl": {
+          "h": 218,
+          "s": 46,
+          "l": 77
+        },
+        "count": 2,
+        "areaShare": 0,
+        "contexts": [
+          "text",
+          "border"
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "role": "nav",
+      "tag": "header",
+      "bounds": {
+        "x": 0,
+        "y": 16,
+        "w": 1280,
+        "h": 82
+      },
+      "heading": null,
+      "buttonCount": 3,
+      "cardCount": 6,
+      "className": "_header_nj0os_1"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 336.1875,
+        "y": 36,
+        "w": 767.8125,
+        "h": 42
+      },
+      "heading": null,
+      "buttonCount": 2,
+      "cardCount": 6,
+      "className": "_nav_nj0os_53 "
+    },
+    {
+      "role": "content",
+      "tag": "main",
+      "bounds": {
+        "x": 0,
+        "y": 98,
+        "w": 1280,
+        "h": 1935.03125
+      },
+      "heading": "SIELOM.WEB — студенческое веб-сообщество",
+      "buttonCount": 23,
+      "cardCount": 16,
+      "className": "_main_1q1yr_1"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 98,
+        "w": 1280,
+        "h": 714.421875
+      },
+      "heading": "SIELOM.WEB — студенческое веб-сообщество",
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "_hero_1q1yr_37"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 812.421875,
+        "w": 1280,
+        "h": 482.265625
+      },
+      "heading": "Наша команда",
+      "buttonCount": 16,
+      "cardCount": 16,
+      "className": "_teamSection_1q1yr_38"
+    },
+    {
+      "role": "content",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1772.203125,
+        "w": 1280,
+        "h": 260.828125
+      },
+      "heading": "Портфолио команды только начинается",
+      "buttonCount": 2,
+      "cardCount": 0,
+      "className": "_section_1q1yr_32 _portfolioSection_1q1yr_39"
+    },
+    {
+      "role": "hero",
+      "tag": "section",
+      "bounds": {
+        "x": 0,
+        "y": 1294.6875,
+        "w": 1280,
+        "h": 477.515625
+      },
+      "heading": "Мы представляем проекты и учимся работать публично",
+      "buttonCount": 3,
+      "cardCount": 0,
+      "className": "_section_1q1yr_32 _certSection_1q1yr_40"
+    },
+    {
+      "role": "footer",
+      "tag": "footer",
+      "bounds": {
+        "x": 0,
+        "y": 2033.03125,
+        "w": 1280,
+        "h": 428.234375
+      },
+      "heading": "Навигация",
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "_footer_1y4np_1"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 107,
+        "y": 2236.890625,
+        "w": 321.203125,
+        "h": 79.578125
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "_nav_1y4np_73"
+    },
+    {
+      "role": "nav",
+      "tag": "nav",
+      "bounds": {
+        "x": 479.390625,
+        "y": 2171.21875,
+        "w": 321.203125,
+        "h": 83.578125
+      },
+      "heading": null,
+      "buttonCount": 0,
+      "cardCount": 0,
+      "className": "_links_1y4np_74"
+    }
+  ],
+  "componentClusters": [
+    {
+      "kind": "button",
+      "structuralHash": "button>svg",
+      "instanceCount": 5,
+      "variants": [
+        {
+          "css": {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(17, 17, 17)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "999px",
+            "border": "0px none rgb(17, 17, 17)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 1
+        },
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(17, 17, 17)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "50%",
+            "border": "2px solid rgb(17, 17, 17)",
+            "fontSize": "13.3333px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 4
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button>img",
+      "instanceCount": 19,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(17, 17, 17)",
+            "padding": "0px 0px 0px 0px",
+            "borderRadius": "0px",
+            "border": "0px none rgb(17, 17, 17)",
+            "fontSize": "16px",
+            "fontWeight": "400"
+          },
+          "instanceCount": 19
+        }
+      ]
+    },
+    {
+      "kind": "button",
+      "structuralHash": "button",
+      "instanceCount": 2,
+      "variants": [
+        {
+          "css": {
+            "background": "rgb(17, 17, 17)",
+            "color": "rgb(255, 255, 255)",
+            "padding": "12px 24px 12px 24px",
+            "borderRadius": "12px",
+            "border": "2px solid rgb(17, 17, 17)",
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 1
+        },
+        {
+          "css": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(17, 17, 17)",
+            "padding": "12px 24px 12px 24px",
+            "borderRadius": "12px",
+            "border": "2px solid rgb(17, 17, 17)",
+            "fontSize": "16px",
+            "fontWeight": "600"
+          },
+          "instanceCount": 1
+        }
+      ]
+    }
+  ],
+  "accessibility": {
+    "remediation": []
+  },
+  "cssHealth": {
+    "sheets": [
+      {
+        "url": "https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap",
+        "totalBytes": 14644,
+        "usedBytes": 0,
+        "unusedBytes": 14644,
+        "unusedPercent": 100
+      },
+      {
+        "url": "https://sielom-web.ru/assets/app.css",
+        "totalBytes": 435565,
+        "usedBytes": 29777,
+        "unusedBytes": 405788,
+        "unusedPercent": 93
+      }
+    ],
+    "totalBytes": 450209,
+    "usedBytes": 29777,
+    "unusedBytes": 420432,
+    "unusedPercent": 93,
+    "importantCount": 8,
+    "duplicates": 11747,
+    "vendorPrefixes": {
+      "webkit": 99,
+      "moz": 1,
+      "ms": 0,
+      "o": 0
+    },
+    "keyframes": [],
+    "specificity": {
+      "max": [
+        1,
+        5,
+        2
+      ],
+      "average": [
+        0,
+        1.15,
+        0.21
+      ],
+      "count": 3987
+    },
+    "issues": [
+      "8 !important rules",
+      "11747 duplicate declarations",
+      "93% unused CSS"
+    ]
+  }
+}

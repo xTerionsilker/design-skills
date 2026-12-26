@@ -1,0 +1,69 @@
+{
+  "library": "heroicons-outline",
+  "confidence": 0.8,
+  "alternates": [
+    {
+      "id": "tabler",
+      "score": 0.6
+    }
+  ],
+  "stats": {
+    "count": 7,
+    "strokeOnly": 7,
+    "fillOnly": 0,
+    "mixed": 0,
+    "avgStrokeWidth": 2.14,
+    "gridDistribution": {
+      "24": 7
+    },
+    "roundedCapsFraction": 0.14
+  },
+  "signals": [
+    "strokeDominant",
+    "grid24"
+  ],
+  "icons": [
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2,
+      "style": "stroke"
+    },
+    {
+      "class": "_chevron_2vrjh_35",
+      "grid": 24,
+      "strokeWidth": 2.6,
+      "style": "stroke"
+    },
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2.2,
+      "style": "stroke"
+    },
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2.2,
+      "style": "stroke"
+    },
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2,
+      "style": "stroke"
+    },
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2,
+      "style": "stroke"
+    },
+    {
+      "class": "",
+      "grid": 24,
+      "strokeWidth": 2,
+      "style": "stroke"
+    }
+  ]
+}
