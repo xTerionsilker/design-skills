@@ -6,7 +6,7 @@ A collection of website design systems packaged as reusable agent skills. Each s
 
 | Skill | Source | Visual language | References |
 | --- | --- | --- | --- |
-| [Movavika](movavika-design/SKILL.md) | [Homepage](https://www.movavika.ru/) | Wide display headings, blue and green actions, rounded panels, flat cards | [Design report](movavika-design/references/movavika-ru-design-language.md) · [HTML preview](movavika-design/references/movavika-ru-preview.html) · [All exports](movavika-design/references/) |
+| [Movavika](movavika-design/SKILL.md) | [Homepage](https://www.movavika.ru/) | Wide display headings, blue and green actions, rounded panels, flat cards | [Live example](movavika-design/references/demo.html) · [Design report](movavika-design/references/movavika-ru-design-language.md) · [Token preview](movavika-design/references/movavika-ru-preview.html) · [All exports](movavika-design/references/) |
 
 ## Use a skill
 
@@ -14,7 +14,9 @@ Point your agent to the skill's `SKILL.md` and describe the interface, target fr
 
 > Use movavika-design/SKILL.md to build a responsive product card in React. Use the React theme for spacing and colors. Include a primary download button and a secondary purchase action.
 
-For a visual reference, open the HTML preview locally. For implementation, choose the export that fits your project, such as CSS custom properties, Tailwind, React, shadcn/ui, DTCG tokens, or Figma variables.
+Open [demo.html](movavika-design/references/demo.html) locally to try **Кадрика**, a fictional video editor landing page built with Movavika. Play the example or open a local video, adjust the image and save a frame. The page works offline and uses system fonts when Aeroport or normalidad-ultraextended is unavailable.
+
+Use the token preview to inspect individual styles. For implementation, choose the export that fits your project, such as CSS custom properties, Tailwind, React, shadcn/ui, DTCG tokens, or Figma variables.
 
 ## Add a design
 

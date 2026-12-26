@@ -33,7 +33,13 @@ Keep all extracted reports, previews, tokens, themes, and prompts under `<name>/
 - Write **Do** and **Don't** sections with concrete rules for typography, color combinations, spacing, corner radii, and components. Distinguish measured values from suggested applications.
 - Link the available implementation files by platform. Add or update one row in the root README catalog.
 
-## 5. Verify and deliver
+## 5. Demonstrate the skill
+
+- Build a responsive example in `<name>/references/demo.html` using the finished skill. Show the typography, actions, and cards together in an original page with working controls.
+- Inline styles, scripts, and visual assets so the file opens offline. Use the specified font stacks and document any fallbacks. Link the example alongside the token preview in the README catalog.
+- Check narrow and wide layouts and exercise the main interactions without taking screenshots.
+
+## 6. Verify and deliver
 
 - Scan the skill folder for unresolved placeholders. Parse the JSON files, check changed JavaScript syntax, and verify that radius names are unique and values match the source scale.
 - Check the YAML name and description, all local Markdown links, and the catalog entry. Review the diff for unrelated files and run `git diff --check`.
