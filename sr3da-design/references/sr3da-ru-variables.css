@@ -1,0 +1,157 @@
+:root {
+  /* Colors — Primary */
+  --color-primary: #4cf2c5;
+  --color-secondary: #4d8dff;
+  --color-accent: #ff7a59;
+
+  /* Ramp — primary (base is 200) */
+  --color-primary-50: #b7ffed;
+  --color-primary-100: #a3ffe1;
+  --color-primary-200: #4cf2c5;
+  --color-primary-300: #58dbb5;
+  --color-primary-400: #00bc93;
+  --color-primary-500: #009d75;
+  --color-primary-600: #008560;
+  --color-primary-700: #006c4c;
+  --color-primary-800: #005a3d;
+  --color-primary-900: #004931;
+  --color-primary-950: #002a19;
+
+  /* Ramp — secondary (base is 400) */
+  --color-secondary-50: #ccf7ff;
+  --color-secondary-100: #bcebff;
+  --color-secondary-200: #a6d9ff;
+  --color-secondary-300: #86bfff;
+  --color-secondary-400: #4d8dff;
+  --color-secondary-500: #3e7ced;
+  --color-secondary-600: #2b66cf;
+  --color-secondary-700: #1b50ae;
+  --color-secondary-800: #114093;
+  --color-secondary-900: #09337b;
+  --color-secondary-950: #011a4c;
+
+  /* Ramp — accent (base is 400) */
+  --color-accent-50: #ffdec7;
+  --color-accent-100: #ffcfb7;
+  --color-accent-200: #ffbaa0;
+  --color-accent-300: #ff9c7f;
+  --color-accent-400: #ff7a59;
+  --color-accent-500: #d35333;
+  --color-accent-600: #b63e1f;
+  --color-accent-700: #982b0d;
+  --color-accent-800: #801e02;
+  --color-accent-900: #6a1400;
+  --color-accent-950: #400500;
+
+  /* Colors — Neutrals */
+  --color-neutral-50: #000000;
+  --color-neutral-100: #041018;
+
+  /* Colors — Backgrounds */
+  --color-bg: #040b14;
+  --color-bg-1: #4d8dff;
+  --color-bg-2: #4cf2c5;
+  --color-bg-3: #ff7a59;
+  --color-bg-4: #091221;
+  --color-bg-5: #ffffff;
+  --color-bg-6: #091a2f;
+
+  /* Colors — Text */
+  --color-text: #f4f7fb;
+  --color-text-1: #9eb4cf;
+  --color-text-2: #9fd5ff;
+  --color-text-3: #041018;
+  --color-text-4: #c8fef0;
+
+  /* Semantic pairs */
+  --surface-page-bg: #040b14;
+  --surface-page-fg: #f4f7fb; /* 18.38:1 AAA */
+  --surface-raised-bg: #4d8dff;
+  --surface-raised-fg: #041018; /* 6.01:1 AA */
+  --action-primary-bg: #4cf2c5;
+  --action-primary-fg: #041018; /* 13.56:1 AAA */
+  --action-secondary-bg: #4d8dff;
+  --action-secondary-fg: #041018; /* 6.01:1 AA */
+  --action-accent-bg: #ff7a59;
+  --action-accent-fg: #041018; /* 7.49:1 AAA */
+
+  /* Typography — Families */
+  --font-sans: 'Manrope', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+
+  /* Typography — Named scale */
+  --font-size-h1: 89.6px;
+  --font-size-h2: 51.2px;
+  --font-size-title-1: 25.6px;
+  --font-size-title-2: 21.6px;
+  --font-size-h3: 20px;
+  --font-size-title-3: 19.2px;
+  --font-size-title-4: 18.88px;
+  --font-size-title-5: 17.28px;
+  --font-size-title-6: 16.32px;
+  --font-size-body: 16px;
+  --font-size-body-sm: 15.52px;
+  --font-size-micro: 15.2px;
+  --font-size-sm-3: 15.04px;
+  --font-size-sm-4: 14.08px;
+
+  /* Layout */
+  --container-width: 832px;
+  --section-rhythm: 72px;
+  --grid-columns: 2;
+
+  /* Spacing */
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-22: 22px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-50: 50px;
+  --spacing-72: 72px;
+  --spacing-174: 174px;
+
+  /* Border Radius */
+  --radius-16: 16px;
+  --radius-19: 19px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-50: 50px;
+  --radius-full: 999px;
+
+  /* Box Shadows */
+  --shadow-xs: rgba(76, 242, 197, 0.12) 0px 0px 0px 1px, rgba(77, 141, 255, 0.24) 0px 0px 26px 0px;
+  --shadow-sm: rgba(76, 242, 197, 0.26) 0px 12px 32px 0px;
+  --shadow-md: rgba(3, 8, 18, 0.42) 0px 24px 60px 0px;
+
+  /* Original Site Variables */
+  /* — colors — */
+  --bg: #07111f;
+  --bg-soft: #0d1728;
+  --border: rgba(161, 203, 255, .18);
+  --muted: #9eb4cf;
+  --accent: #4cf2c5;
+  --accent-2: #4d8dff;
+  --accent-3: #ff7a59;
+  /* — typography — */
+  --text: #f4f7fb;
+  /* — shadows — */
+  --shadow: 0 24px 60px rgba(3, 8, 18, .42);
+  /* — radii — */
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  /* — other — */
+  --panel: rgba(10, 20, 35, .7);
+  --panel-strong: rgba(12, 22, 40, .88);
+  --glow: 0 0 80px rgba(77, 141, 255, .22);
+  --container: 1180px;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --pointer-ratio-x: .5;
+  --pointer-ratio-y: .5;
+}

@@ -1,0 +1,19 @@
+/* shadcn/ui Theme — extracted from https://sr3da.ru/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 214 67% 5%;
+    --foreground: 214 47% 97%;
+    --primary: 164 86% 62%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 218 100% 65%;
+    --secondary-foreground: 204 71% 5%;
+    --accent: 12 100% 67%;
+    --accent-foreground: 0 0% 0%;
+    --muted: 204 71% 5%;
+    --muted-foreground: 214 47% 97%;
+    --border: 204 71% 5%;
+    --radius: 16px;
+  }
+}

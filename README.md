@@ -7,6 +7,7 @@ A collection of website design systems packaged as reusable agent skills. Each s
 | Skill | Source | Visual language | References |
 | --- | --- | --- | --- |
 | [Movavika](movavika-design/SKILL.md) | [Homepage](https://www.movavika.ru/) | Wide display headings, blue and green actions, rounded panels, flat cards | [Live example](movavika-design/references/demo.html) · [Design report](movavika-design/references/movavika-ru-design-language.md) · [Token preview](movavika-design/references/movavika-ru-preview.html) · [All exports](movavika-design/references/) |
+| [Среда](sr3da-design/SKILL.md) | [Homepage](https://sr3da.ru/) | Midnight panels, tight display type, mint gradient actions and blue glows | [Live example](sr3da-design/references/demo.html) · [Design report](sr3da-design/references/sr3da-ru-design-language.md) · [Token preview](sr3da-design/references/sr3da-ru-preview.html) · [All exports](sr3da-design/references/) |
 
 ## Use a skill
 
