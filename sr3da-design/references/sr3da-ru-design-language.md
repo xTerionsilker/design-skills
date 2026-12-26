@@ -3,7 +3,56 @@
 > Extracted from `https://sr3da.ru/` on December 27, 2026
 > 320 elements analyzed
 
-This document describes the complete design language of the website. It is structured for AI/LLM consumption — use it to faithfully recreate the visual design in any framework.
+## Live page observations
+
+Manual follow-up to the extraction above. Measurements below come from the rendered [homepage](https://sr3da.ru/) in the in-app browser. Compare the [offline example](demo.html) at the same viewport widths. The existing exports supply the palette and scales. The layout and motion rules here supply the context for those values.
+
+### First viewport
+
+- **Header.** At 1366 × 900 the navigation glass measures 1180 × 79px, inset 16px from the top. It stays visible during anchor navigation. Its white overlay fades from 7% to 3% over blurred navy. Use a 40px orb with an off-center white glint, a two-line brand, muted 15.2px links and a luminous mint pill. The label "Вступить" points to the final section.
+- **Hero.** At 1366px the columns measure 603 and 545px with a 32px gap. The left eyebrow starts near y=184. The title starts around y=217, spans five lines and measures 454px high. Keep the first phrase white, then apply a continuous 135° gradient through white, #91fff0 at 36%, #7caeff at 82% and #ffb08e. Let the line breaks convey emphasis. Body copy uses 17.28px/30.24px, 24px below the title. Leave 32px before actions and again before metrics. The three metrics measure about 190 × 199px each.
+- **Stage.** At this width the glass shell is 545 × 941px. Place a thin divider below "Live ecosystem" and "Community sync 24/7". The lead card is 239 × 699px with a dark rounded waveform illustration, coral and blue curves, bright nodes, supporting text and three separated bullets. Three right cards are about 224px tall each, with copy aligned low. Finish with a 145px two-cell row. Use about 18px outer padding, 15px inner padding and 12–13px gaps.
+- **Responsive behavior.** At 1083px the 527px copy and 477px stage still sit side by side. The illustrated column narrows to 171px beside 256px cards. At 390 × 844 the content measures 343px with 16px gutters inside the scrollbar. Only the brand remains in the compact header. The headline starts near y=165 at 54.6px, wraps to five lines and precedes stacked actions, three vertical metrics and the stage at y≈1321. Keep the 1080/720px breakpoints from the export. Protect long words with a smaller minimum when necessary.
+
+### Section map
+
+Desktop dimensions below are computed column widths at 1366px. Heights depend on copy and available Cyrillic fonts. Use roughly 75–80px vertical padding per section in a new layout (estimate).
+
+| Source section | Composition and reading order | Demo |
+| --- | --- | --- |
+| hero | Header, asymmetric hero, dashboard, metrics | Орбита |
+| about | 531px introduction beside a 623px stack of three numbered panels | О студии |
+| benefits | Narrow heading, then six equal panels in three 383px columns | Практика |
+| outcomes | 531/623 split, four horizontal rows with a 64px index lane | Результат |
+| formats | Six entries in a three-column grid | Афиша марта uses three filterable workshops |
+| values | 623px diagram and five points beside 531px of stacked commentary | Правила студии |
+| media | 640px feature with inset caption, 524px gallery in two columns. Use 16px gaps and crop the small illustrations | Медиа |
+| reviews | Three equal quote panels with quiet attribution below | После мастерской |
+| faq | 531px explanatory column and five 623px disclosure panels | FAQ |
+| cta | Single large illuminated panel, 655px copy and 437px actions | Запись в мастерскую |
+
+### Motion and input
+
+The durations and targets below were read from computed styles. Use the exported keyframes in [Transitions & Animations](#transitions--animations). Particle trajectories, pointer smoothing, reveal thresholds, hover distances and exact easing in the demo are approximations.
+
+| Target | Trigger and behavior | Source timing |
+| --- | --- | --- |
+| Background grid and grain | Loop behind the whole page. Move grid lines by 48px and drift grain diagonally while scaling to 1.04 | 18s and 14s |
+| Aurora and conic washes | On load, move blue by (64,32)px at 1.1 scale and mint by (−48,−32)px at 1.08 scale halfway through the cycle, then return. Rotate the two light fields in opposite directions | 18/22s drift, 24/19s rotation |
+| Hero rings and pulses | Spin one turn in opposite directions. Mid-cycle, move the two glows up 20px and scale to 1.05, then return | 22/15s rings, 10s pulses, second pulse starts at −4s |
+| Page particles | Connected blue, mint and occasional warm points drift across sections. Blur them behind glass and keep text above the canvas | Continuous, speed estimated |
+| Hero copy, stage, section headings and cards | On entry fade from 0 to 1 and translate from 32px below to rest. Both hero groups have zero transition delay. The demo reveals once per load | 700ms |
+| Fine pointer | Three trailing glows follow a ring that grows over links and shrinks on exit. Keep the native cursor and ignore touch input in the demo | 180ms opacity, 220ms size and color |
+| Navigation and actions | Hover links to change color. Lift pills with a stronger glow and restore on leave. Glass elements adjust elevation and border. Anchor links scroll to sections, brand and return action go to the hero | 180ms links, 220ms pills, 240ms panels |
+| Glass card entry | On mouse entry center a mint-to-blue radial wave on the contact point. Fade from .6 at scale .28 to .22 at 55% and scale 1, then zero at scale 1.18. Follow the pointer with a small two-axis tilt at 1100px perspective, rise 10px and scale to 1.01. Restore on leave and replay on re-entry | 620ms wave, 240ms transform |
+| FAQ | First answer starts open. Activating the second closed the first. Animate answer height between zero and its content height, rotate the mint plus into a cross and reverse on close | 320ms height |
+| Final actions | Primary action opens an email draft, secondary returns to the first section | Native email handler and anchor |
+
+### Comparison and limits
+
+At 1366px the demo measured 603/545px columns, a 454px title and a 943px stage. At 390px it measured a 343px text column, a 254px heading and a 1633px stage. Text wraps depend on local font availability. The demo uses original copy and inline SVG artwork. Its media feature links to the program and the email address is a placeholder for local demonstration. The schedule filters and individual programs are demo additions. At 1366px the title starts 4px lower and the stage starts about 21px lower. At 390px the stage starts about 23px lower. The demo uses a smaller type floor on very narrow screens.
+
+The live comparison used browser measurements and the prior export. The designlang CLI was unavailable for a fresh automated export. The demo was checked at 320, 390 and 1366px for horizontal overflow. Selecting "Онлайн" showed one workshop. "Все" restored all three. Enter opened a program. The FAQ anchor landed 117px below the viewport top and switching questions left one answer open. The brand returned to the hero. Touch hardware, the source's reduced-motion mode and the precise particle algorithm were not verified. The demo uses native disclosures, focus outlines and a static background when reduced motion is requested.
 
 ## Color Palette
 

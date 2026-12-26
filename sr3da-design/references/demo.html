@@ -2,123 +2,349 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Орбита — программа встреч</title>
+<title>Орбита — мастерская интерфейсов</title>
 <style>
-* { box-sizing: border-box }
-body {
-  margin: 0 auto;
-  width: min(1180px, 92%);
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 80% 20%, #10284d, transparent 48%), #040b14;
-  color: #f4f7fb;
-  font: 16px/1.55 Manrope, Arial, sans-serif;
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:112px; color-scheme:dark }
+.orbits { position:absolute; inset:0 -16px; overflow:clip; z-index:-1; pointer-events:none }
+body { margin:0; background:#040b14; color:#f4f7fb; font:16px/1.7 Manrope,Arial,sans-serif }
+.sky,canvas,.sky i { position:fixed; inset:0; pointer-events:none }
+.sky { z-index:-1; overflow:hidden; background:linear-gradient(155deg,#0a192c,#07111f 65%,#040b14) }
+.sky i { inset:-10%; filter:blur(70px) }
+.sky .blue { background:radial-gradient(ellipse 43% 60% at 19% 65%,#245c9966,transparent); animation:blue 18s ease-in-out infinite }
+.sky .mint { background:radial-gradient(ellipse 34% 60% at 85% 68%,#1b86794d,transparent); animation:mint 22s ease-in-out infinite }
+.sky .grid { background:linear-gradient(#83bfff21 1px,transparent 1px),linear-gradient(90deg,#83bfff21 1px,transparent 1px); background-size:48px 48px; filter:none; animation:grid 18s linear infinite alternate }
+.sky .grain { background:radial-gradient(#fff1 1px,transparent 1px) 0 0/4px 5px; opacity:.17; filter:none; animation:grain 14s linear infinite alternate }
+.sky .halo { inset:0 auto auto -20vw; width:80vw; aspect-ratio:1; background:conic-gradient(transparent,#4d8dff24,transparent,#ff7a591c,transparent); animation:spin 24s linear infinite }
+.sky .halo:last-of-type { left:54%; top:-20%; animation:spin 19s linear infinite reverse }
+@keyframes blue { 50% { transform:translate(4rem,2rem) scale(1.1) } }
+@keyframes mint { 50% { transform:translate(-3rem,-2rem) scale(1.08) } }
+@keyframes grid { from {opacity:.12} to {opacity:.2; background-position:0 48px,48px 0} }
+@keyframes grain { to {transform:translate(-24px,16px) scale(1.04)} }
+@keyframes spin { to {transform:rotate(360deg)} }
+@keyframes drift { 50% {transform:translateY(-20px) scale(1.05)} }
+header,main { width:min(1180px,100% - 32px); margin:auto }
+header { position:sticky; top:16px; z-index:3; margin-top:16px; padding:14px 18px; border-radius:99px; justify-content:space-between }
+header,nav,.brand,.actions,.filters,.bar,summary { display:flex; align-items:center; gap:16px }
+.brand { gap:12px; line-height:1.15 }
+.brand:before { content:""; width:40px; height:40px; border-radius:50%; background:radial-gradient(circle at 35% 32%,white,transparent 26%),linear-gradient(135deg,#4cf2c5,#579aff 65%,#e59db4); box-shadow:0 0 30px #4cf2c559 }
+small { display:block; font-size:13px; color:#b5c7de; font-weight:400 }
+nav { gap:20px; font-size:.95rem }
+nav a { color:#b2c3dc; transition:color .18s }
+nav a:hover { color:#4cf2c5 }
+a { color:inherit; text-decoration:none }
+.btn,button { display:inline-flex; justify-content:center; padding:.8rem 1.25rem; border-radius:999px; font:700 1rem/1.44 Manrope,Arial,sans-serif; color:inherit; background:#ffffff0a; border:1px solid #ffffff24; cursor:pointer; transition:transform .22s,box-shadow .22s,background .22s,border-color .22s }
+.main,[aria-pressed=true] { color:#041018; background:linear-gradient(135deg,#4cf2c5,#88ffe3 60%,#d8fff7); box-shadow:0 8px 32px #4cf2c538 }
+.btn:hover,button:hover { transform:translateY(-3px); border-color:#88ffe3; box-shadow:0 10px 38px #4cf2c54d }
+.btn:active,button:active { transform:scale(.98) }
+:focus-visible { outline:3px solid #88ffe3; outline-offset:4px }
+.glass,article,details,blockquote,.metric,.tile { background:linear-gradient(145deg,#ffffff12,#ffffff08); border:1px solid #ffffff20; box-shadow:0 24px 60px #0308126b; backdrop-filter:blur(16px) }
+article,details,blockquote,.tile,.metric { border-radius:24px; padding:1.4rem; margin:0; transition:transform .24s,border-color .24s,background-color .24s,box-shadow .24s }
+.reactive { position:relative; overflow:clip }
+.reactive::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  top:var(--entry-y);
+  left:var(--entry-x);
+  translate:-50% -50%;
+  width:135%;
+  aspect-ratio:1;
+  opacity:0;
+  background:radial-gradient(circle,#91fff047,#4d8dff24 38%,transparent 72%);
 }
-header, nav, .hero { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
-header { padding: 20px 0; border-bottom: 1px solid #a1cbff2e; justify-content: space-between }
-strong { font-size: 22px; letter-spacing: -.04em }
-strong::before { content: '◉'; margin-right: 10px; color: #4cf2c5 }
-a, button {
-  display: inline-block;
-  background: rgb(255 255 255 / 4%);
-  border: 1px solid rgb(255 255 255 / 14%);
-  padding: 12.8px 20px;
-  border-radius: 999px;
-  color: inherit;
-  font: 700 16px/1.25 Manrope, Arial, sans-serif;
-  text-decoration: none;
-  cursor: pointer;
+@keyframes impact {
+  from { opacity:.6; transform:scale(.28) }
+  55% { opacity:.22; transform:scale(1) }
+  to { opacity:0; transform:scale(1.18) }
 }
-a:hover, button:hover, :focus-visible { outline: 2px solid #88ffe3; outline-offset: 3px }
-[aria-pressed=true] {
-  background: linear-gradient(135deg,#4cf2c5,#88ffe3 60%,#d8fff7);
-  color: #041018;
-  box-shadow: 0 12px 32px rgb(76 242 197 / 26%);
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .reactive:hover {
+    transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px) scale(1.01);
+    border-color:#88ffe359;
+    background-color:#4d8dff12;
+  }
+  .reactive:hover::before { animation:impact .62s ease-out }
 }
-.hero { justify-content: space-between; padding: 72px 0 }
-h1, h2 { font-family: "Space Grotesk", Manrope, Arial, sans-serif; margin: 0; letter-spacing: -.04em }
-h1 { font-size: clamp(3rem,7vw,6.2rem); line-height: .95 }
-h1 span, time { color: #4cf2c5 }
-p { color: #9eb4cf; margin: 20px 0 0; max-width: 46ch }
-.planet {
-  width: 30%;
-  aspect-ratio: 1;
-  margin-right: 10%;
-  position: relative;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 20%, #d8fff7, #4cf2c5 14%, #4d8dff 44%, #12234c 68%, #040b14 82%);
-  box-shadow: 0 0 80px #4d8dff55, inset -4px -3px 14px #4d8dff;
-  transform: rotate(-24deg);
+section { padding:78px 0; position:relative }
+.hero,.split,.media { display:grid; grid-template-columns:1.106fr 1fr; align-items:center; gap:32px }
+.hero { padding-top:88px }
+@media(min-width:1081px) {
+  .inside { min-height:clamp(699px,calc(1950px - 92vw),957px) }
+  .stage .four { min-height:145px }
+  .hero .metric { min-height:199px }
 }
-.planet::before, .planet::after {
-  content: "";
-  position: absolute;
-  inset: 34% -22%;
-  border-radius: 50%;
-  border: 2px solid #cae3ff;
-  border-top-color: transparent;
+.hero > div:not(.orbits),.stage,.tile,article,details,.split > div { min-width:0; overflow-wrap:anywhere }
+.stage .four { grid-template-columns:1fr 1.5fr }
+.orbit { position:absolute; width:36rem; max-width:90%; aspect-ratio:1; right:0; top:20px; border:1px solid #ffffff10; border-radius:50%; animation:spin 22s linear infinite; z-index:-1 }
+.orbit.second { width:18rem; left:0; top:14%; animation:spin 15s linear infinite reverse }
+.orbit:before { content:""; display:block; margin:14% 0 0 14%; width:9px; height:9px; background:#b3fff3; border-radius:50%; box-shadow:0 0 20px 6px #4cf2c580 }
+.orbit:after { content:""; position:absolute; inset:22%; background:radial-gradient(#4d8dff29,transparent 70%); animation:drift 10s ease-in-out infinite }
+.second:after { animation-delay:-4s }
+h1,h2,h3,strong { margin:0; font-family:"Space Grotesk",Manrope,Arial,sans-serif; letter-spacing:-.04em }
+h1 { font-size:clamp(3rem,7vw,6.2rem); line-height:.95; margin:16px 0 28px }
+h1 span { background:linear-gradient(135deg,#fff,#91fff0 36%,#7caeff 82%,#ffb08e); background-clip:text; color:transparent }
+h2 { font-size:clamp(2.3rem,4vw,4rem); line-height:1.02; margin:14px 0 20px }
+h3 { font-size:1.27rem; line-height:1.26; letter-spacing:-.025em; margin:10px 0 }
+p { color:#b4c6dc; margin:0 0 18px }
+.hero p { font-size:1.08rem; line-height:1.75 }
+b,time,.tag { color:#aedaff; font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em }
+.tag { display:flex; align-items:center; gap:9px; color:#c4fff4; letter-spacing:.16em }
+.tag:before { content:""; width:34px; height:1px; background:linear-gradient(90deg,transparent,#4cf2c5) }
+.actions,.filters { flex-wrap:wrap; margin:32px 0 }
+.trio,.stack,.four { display:grid; gap:16px }
+.trio { grid-template-columns:repeat(3,1fr) }
+.four { grid-template-columns:repeat(2,1fr) }
+.metric { padding:18px; border-radius:18px; line-height:1.45; color:#c4d2e4 }
+strong { display:block; font-size:1.57rem; color:#fff; margin-bottom:8px }
+.stage .four { margin-top:12px }
+.stage { padding:18px; background:linear-gradient(150deg,#253248df,#101827ed); border-radius:32px }
+.bar { justify-content:space-between; color:#b3c4da; font-size:14px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #ffffff19 }
+.inside { display:grid; grid-template-columns:1fr 1.5fr; gap:12px }
+.tile { padding:16px; border-radius:20px; display:flex; flex-direction:column; justify-content:end; align-items:start; box-shadow:none }
+.tile p { font-size:15px; line-height:1.55; margin:0 }
+.core { justify-content:start; background:radial-gradient(ellipse at top,#43658b,transparent 65%),#ffffff0a }
+.art { display:block; width:100%; height:148px; border-radius:16px; margin-bottom:16px; background:linear-gradient(125deg,#17616b66,transparent 40%,#386aff44),#081529 }
+ul { list-style:none; padding:0; margin:20px 0 0 }
+li { border-top:1px solid #ffffff20; padding:13px 0 0 16px; position:relative; color:#c5d5eb; line-height:1.5; margin-bottom:12px }
+li:before { content:""; position:absolute; left:0; top:1.5em; width:6px; height:6px; border-radius:50%; background:#4cf2c5; box-shadow:0 0 10px #4d8dff }
+.split { grid-template-columns:.852fr 1fr; align-items:start; gap:26px }
+.values { grid-template-columns:1fr .852fr }
+.values .art { height:300px }
+.intro { max-width:680px; margin-bottom:34px }
+.media { align-items:stretch; gap:16px; grid-template-columns:1.222fr 1fr }
+.media .art { height:auto; aspect-ratio:1.2 }
+.poster.end { position:relative; overflow:hidden; display:grid; align-items:center; background:radial-gradient(circle at 80% 20%,#ff7a5933,transparent 35%),#102139aa }
+.poster .art { height:100%; position:absolute; inset:0; opacity:.85 }
+.poster p { z-index:1; padding:18px; align-self:end; background:#040b14cf; border-radius:16px; margin:0 }
+.poster a { z-index:1; justify-self:center; font-size:24px; backdrop-filter:blur(12px); padding:18px 25px }
+blockquote { font-size:18px; font-weight:bold }
+blockquote small { margin-top:18px }
+details { padding:0 }
+summary { cursor:pointer; list-style:none; padding:22px; font-weight:700; font-size:18px; justify-content:space-between }
+summary:after { content:"+"; color:#4cf2c5; font-size:24px; transition:transform .22s }
+details[open] summary:after { transform:rotate(45deg) }
+details p { padding:0 22px; overflow:hidden }
+.end { padding:48px; border-radius:32px; background:radial-gradient(ellipse at 100% 0,#4cf2c52b,transparent 65%),#ffffff08 }
+.end h2 { max-width:680px }
+@media(min-width:1081px) {
+  #cta .end { display:grid; grid-template-columns:1.5fr 1fr; column-gap:32px }
+  #cta .actions { grid-column:2; grid-row:1 / 5; align-self:center; flex-direction:column; align-items:stretch }
 }
-.planet::after { inset: 30% -26%; opacity: .45 }
-section { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 32px 0 72px }
-article {
-  border-radius: 24px;
-  border: 1px solid #a1cbff2e;
-  padding: 22.4px;
-  background: radial-gradient(circle at 100% 0%, #4d8dff24, transparent 60%), #0a1423b3;
-  box-shadow: 0 24px 60px #0308126b;
+#ring { position:fixed; z-index:5; pointer-events:none; width:20px; height:20px; border-radius:50%; border:1px solid #cafffdbb; translate:-50% -50%; box-shadow:0 0 25px 8px #6fcaff55; transition:opacity .18s,width .22s,height .22s,background .22s; opacity:0 }
+#ring.active { width:60px; height:60px; border-color:#4cf2c5; background:#4cf2c515 }
+.enter { opacity:0; transform:translateY(32px); transition:opacity .7s,transform .7s }
+.enter.visible { opacity:1; transform:translateY(0) }
+@media(min-width:1280px) { .stage .four,.inside { grid-template-columns:1fr 1.08fr } }
+@media(max-width:1080px) {
+  .hero,.split,.media { grid-template-columns:1fr }
+  .trio { grid-template-columns:repeat(2,1fr) }
+  .poster.end { min-height:400px }
+  nav { display:none }
 }
-time { font-weight: 700 }
-h2 { margin-top: 20px; font-size: 25.6px; line-height: 1.15 }
-summary { cursor: pointer; color: #cae3ff; font-weight: 700; margin-top: 20px }
-@media(max-width: 1080px) {
-  section { grid-template-columns: repeat(2,1fr) }
-  .hero { padding: 50px 0 }
+@media(max-width:720px) {
+  .brand { gap:12px }
+  .brand small { font-size:13px }
+  header { gap:6px; top:12px; margin-top:12px; padding:12px; border-radius:20px }
+  section,.hero { padding:48px 0 }
+  .hero { padding-top:20px }
+  header .btn { display:none }
+  .hero .actions { align-items:start; flex-direction:column }
+  .hero .metric { min-height:128px }
+  .stage .four .tile { min-height:124px }
+  h1 { font-size:clamp(2rem,13.7vw,4rem) }
+  h2 { font-size:clamp(2rem,9vw,3rem) }
+  .trio,.four,.inside,.stage .four { grid-template-columns:1fr }
+  .stage { padding:12px }
+  .stage .art { height:220px }
+  .stage .stack .tile { min-height:214px }
+  .actions,.filters { gap:10px }
+  .filters { gap:6px }
+  button { padding:10px 12px }
+  .end { padding:24px }
+  .bar { font-size:12px }
 }
-@media(max-width: 720px) {
-  h1 { font-size: clamp(2.5rem,14vw,4rem) }
-  .planet { display: none }
-  section { grid-template-columns: 1fr }
-  nav { gap: 8px }
-  button, a { padding: 12px 14px }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::after { animation:none!important; transition:none!important }
+  #ring { display:none }
 }
 </style>
-<header><strong>Орбита</strong><a href="#schedule">К программе ↓</a></header>
+<div class="sky" aria-hidden="true"><i class="blue"></i><i class="mint"></i><i class="grid"></i><i class="grain"></i><i class="halo"></i><i class="halo"></i><canvas aria-hidden="true"></canvas></div>
+<div id="ring" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wave"><stop stop-color="#ff906f"/><stop offset="1" stop-color="#4d8dff"/></linearGradient>
+    <pattern id="net" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#ffffff22" fill="none"/></pattern>
+    <symbol id="chart" viewBox="0 0 220 158" preserveAspectRatio="xMidYMid slice">
+      <rect width="220" height="158" fill="url(#net)"/>
+      <rect x="10" y="22" width="200" height="112" rx="9" fill="#050d20"/>
+      <path d="M22 99Q60 48 111 85T198 49V115H22Z" fill="#4cf2c5"/>
+      <path d="M22 87C80 32 115 144 198 64V115H22Z" fill="url(#wave)"/>
+      <circle cx="44" cy="54" r="6" fill="white"/><circle cx="93" cy="44" r="8" fill="#4cf2c5"/>
+      <circle cx="147" cy="58" r="7" fill="#4d8dff"/><circle cx="177" cy="42" r="5" fill="#ff7a59"/>
+      <path d="M24 124h70m8 0h42m6 0h34" stroke="#627da5" stroke-width="3"/>
+    </symbol>
+    <symbol id="map" viewBox="0 0 220 158">
+      <rect width="220" height="158" fill="url(#net)"/>
+      <g stroke="#88ffe3" fill="#0a1529"><circle cx="110" cy="79" r="64" stroke-dasharray="4 5"/>
+      <path d="M48 62L156 34L127 141Z" fill="#4cf2c52e"/><circle cx="110" cy="79" r="24" fill="url(#wave)"/></g>
+      <circle cx="48" cy="62" r="10" fill="#4cf2c5"/><circle cx="156" cy="34" r="8" fill="#ff7a59"/><circle cx="127" cy="141" r="9" fill="#4d8dff"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="glass">
+  <a class="brand" href="#hero"><span>Орбита<small>Design community</small></span></a>
+  <nav><a href="#about">О студии</a><a href="#benefits">Практика</a><a href="#schedule">Встречи</a><a href="#media">Медиа</a><a href="#faq">FAQ</a></nav>
+  <a class="btn main" href="#cta">Участвовать</a>
+</header>
 <main>
-  <div class="hero">
-    <div>
-      <h1>Вечер<br><span>с практикой</span></h1>
-      <p>Три встречи для тех, кто создаёт интерфейсы. Подключайтесь онлайн или приходите в студию на Лесной, 7.</p>
+<section class="hero" id="hero">
+  <div class="orbits"><div class="orbit"></div><div class="orbit second"></div></div>
+  <div>
+    <div class="tag">Interface design studio</div>
+    <h1>Вечера, где<br>дизайнеры<br><span>создают живые интерфейсы</span></h1>
+    <p>«Орбита» собирает дизайнеров и разработчиков в одной мастерской. В марте пройдём путь от первых букв на афише до анимации в браузере. Приносите свой макет или разбирайте задачу вместе с нами. К последнему вечеру у вас будет страница, которую можно показать друзьям и открыть на телефоне.</p>
+    <div class="actions"><a class="btn main" href="#schedule">Выбрать встречу</a><a class="btn" href="#about">Как всё устроено</a></div>
+    <div class="trio">
+      <div class="metric"><strong>3 вечера</strong>в мартовской серии</div>
+      <div class="metric"><strong>2 часа</strong>на каждую встречу</div>
+      <div class="metric"><strong>1 макет</strong>для трёх экспериментов</div>
     </div>
-    <div class="planet" aria-hidden="true"></div>
   </div>
-  <nav id="schedule" aria-label="Формат встречи">
+  <aside class="stage glass">
+    <div class="bar"><span>Live workshop</span><span>March edition / 03</span></div>
+    <div class="inside">
+      <div class="tile core">
+        <svg class="art" aria-hidden="true"><use href="#chart"/></svg>
+        <b>Design lab</b><h3>От эскиза до прототипа</h3>
+        <p>Берём афишу концерта и превращаем её в страницу, на которой хочется задержаться.</p>
+        <ul><li>Сравним три шрифтовые пары.</li><li>Настроим свет и контраст в тёмной теме.</li><li>Оживим переход между экранами.</li></ul>
+      </div>
+      <div class="stack">
+        <div class="tile"><b>Практика</b><h3>Работа в парах</h3><p>Один собирает экран, другой проверяет, удобно ли им пользоваться.</p></div>
+        <div class="tile"><b>Разбор</b><h3>Взгляд со стороны</h3><p>Покажем два варианта группе и обсудим, где быстрее найти дату и место.</p></div>
+        <div class="tile"><b>Финал</b><h3>Вечер показов</h3><p>Сравним первые эскизы с работающими страницами.</p></div>
+      </div>
+    </div>
+    <div class="four"><div class="tile"><b>Инструменты</b>Figma, HTML, CSS</div><div class="tile"><b>Студия</b>Лесная, 7</div></div>
+  </aside>
+</section>
+<section id="about" class="split">
+  <div><div class="tag">О студии</div><h2>Один макет, три разных взгляда на дизайн</h2><p>Вместе с ведущим разбираем афишу по слоям. На каждую встречу можно прийти отдельно. Если пропустили начало, возьмите готовую версию из студии.</p></div>
+  <div class="stack">
+    <article><b>01</b><h3>Сначала смотрим издалека</h3><p>Открываем афишу на телефоне и на большом экране. Что вы прочитали первым? Записываем ответы и решаем, куда поставить название концерта.</p></article>
+    <article><b>02</b><h3>Меняем по одной детали</h3><p>Пробуем другой кегль, сдвигаем дату, убираем лишний цвет. Сохраняем версии рядом, чтобы видеть результат каждого решения.</p></article>
+    <article><b>03</b><h3>Отдаём прототип другу</h3><p>Просим найти ближайший концерт без подсказок. Следим за движением курсора и отмечаем места, где человек остановился.</p></article>
+  </div>
+</section>
+<section id="benefits">
+  <div class="intro"><div class="tag">Практика</div><h2>Шесть деталей, которые меняют весь экран</h2><p>У каждого эксперимента есть простой способ проверить результат прямо на встрече.</p></div>
+  <div class="trio">
+    <article><b>Аа</b><h3>Ритм строки</h3><p>Прочитайте название вслух. Перенесите слова туда, где голос делает паузу.</p></article>
+    <article><b>↔</b><h3>Расстояния</h3><p>Соберите дату и время в одну группу. Оставьте место между соседними событиями.</p></article>
+    <article><b>◐</b><h3>Контраст</h3><p>Проверьте мелкий текст на самой яркой части фона и на полупрозрачной подложке.</p></article>
+    <article><b>⌖</b><h3>Фокус</h3><p>Пройдите всю страницу клавишей Tab. Проверьте, где теряется активная ссылка.</p></article>
+    <article><b>↗</b><h3>Отклик</h3><p>Сравните нажатие на кнопку с мгновенным ответом и с коротким переходом.</p></article>
+    <article><b>◎</b><h3>Глубина</h3><p>Поставьте текст на стеклянную панель и настройте размытие дальнего плана.</p></article>
+  </div>
+</section>
+<section class="split">
+  <div><div class="tag">Результат</div><h2>Что останется после встречи</h2><p>Для каждой версии сохраняем исходник и короткую заметку о том, что изменилось при проверке.</p></div>
+  <div class="stack">
+    <article><b>01</b><h3>Шрифтовая шкала</h3><p>Размеры, межстрочные интервалы и варианты заголовка для телефона и ноутбука.</p></article>
+    <article><b>02</b><h3>Цветовые пары</h3><p>Оттенки для подписей, основных действий и подсветки на тёмном фоне.</p></article>
+    <article><b>03</b><h3>Рабочий прототип</h3><p>Один HTML-файл, который открывается локально и реагирует на действия зрителя.</p></article>
+    <article><b>04</b><h3>Заметки с показа</h3><p>Комментарии участников и список деталей, которые стоит поправить перед публикацией.</p></article>
+  </div>
+</section>
+<section id="schedule">
+  <div class="intro"><div class="tag">Афиша марта</div><h2>Выберите вечер для практики</h2><p>Начало по московскому времени. Откройте программу встречи, чтобы узнать, что взять с собой.</p></div>
+  <div class="filters" role="group" aria-label="Формат встречи">
     <button aria-pressed="true">Все</button>
     <button aria-pressed="false">В студии</button>
     <button aria-pressed="false">Онлайн</button>
-  </nav>
-  <section aria-label="Встречи">
+  </div>
+  <div class="trio">
     <article>
       <time>12 марта · 19:00</time>
-      <h2>Шрифт и характер</h2>
+      <h3>Шрифт и характер</h3>
       <p>В студии</p>
       <details><summary>Программа</summary><p>Подберём три пары шрифтов для одной афиши и сравним, как меняется её настроение. Возьмите ноутбук.</p></details>
     </article>
     <article>
       <time>15 марта · 18:30</time>
-      <h2>Цвет в темноте</h2>
+      <h3>Цвет в темноте</h3>
       <p>Онлайн</p>
       <details><summary>Программа</summary><p>Перенесём светлый макет в тёмную тему и проверим контраст текста на полупрозрачных панелях.</p></details>
     </article>
     <article>
       <time>21 марта · 19:00</time>
-      <h2>Движение в браузере</h2>
+      <h3>Движение в браузере</h3>
       <p>В студии</p>
       <details><summary>Программа</summary><p>Соберём переход между двумя состояниями карточки на CSS и настроим его для пользователей с ограничением анимации.</p></details>
     </article>
-  </section>
+  </div>
+</section>
+<section class="split values">
+  <div><div class="tag">Правила студии</div>
+    <svg class="art" aria-hidden="true"><use href="#map"/></svg>
+    <ul><li>Дайте автору договорить.</li><li>Уточните задачу перед разбором.</li><li>Объясните, что привлекло внимание.</li><li>Предложите один конкретный шаг.</li><li>Спросите разрешение на публикацию.</li></ul>
+  </div>
+  <div class="stack">
+    <article><b>Черновики</b><h3>Показываем незавершённое</h3><p>Можно принести скетч на бумаге. Вместе выберем одну идею, которую получится проверить за вечер.</p></article>
+    <article><b>Смена ролей</b><h3>Каждый успевает побыть зрителем</h3><p>В середине занятия меняемся местами и пробуем пройти маршрут по чужому макету.</p></article>
+    <article><b>Открытый стол</b><h3>Собираем находки в общую коллекцию</h3><p>В конце вечера каждый оставляет один пример с коротким объяснением своего решения.</p></article>
+  </div>
+</section>
+<section id="media">
+  <div class="intro"><div class="tag">Медиа</div><h2>Как выглядела февральская мастерская</h2><p>Четыре эскиза из серии о звуке и форме. На итоговом показе мы собрали их в одну интерактивную афишу.</p></div>
+  <div class="media">
+    <div class="poster glass end">
+      <svg class="art" aria-hidden="true"><use href="#chart"/></svg>
+      <a class="btn" href="#schedule" aria-label="Перейти к программе марта">↗</a>
+      <p><b>Февраль / Итоговый экран</b><strong>Афиша вечернего концерта</strong>Волна меняет цвет от первого до последнего выступления.</p>
+    </div>
+    <div class="four">
+      <article><svg class="art" aria-hidden="true"><use href="#map"/></svg><h3>Орбиты</h3><p>Сценическая схема с точками света.</p></article>
+      <article><svg class="art" aria-hidden="true" style="filter:hue-rotate(55deg)"><use href="#chart"/></svg><h3>Спектр</h3><p>Две партии на одном экране.</p></article>
+      <article><svg class="art" aria-hidden="true" style="filter:hue-rotate(155deg)"><use href="#chart"/></svg><h3>Ритм</h3><p>Партитура для синтезатора.</p></article>
+      <article><svg class="art" aria-hidden="true" style="filter:hue-rotate(95deg)"><use href="#map"/></svg><h3>Созвездие</h3><p>Карта площадок фестиваля.</p></article>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="intro"><div class="tag">После мастерской</div><h2>Что заметили участники на показе</h2></div>
+  <div class="trio">
+    <blockquote>«Я неделю выбирала шрифт. На показе выяснилось, что хватило одного переноса в названии».<small>Ася, графический дизайнер</small></blockquote>
+    <blockquote>«Впервые увидел, как по моему макету ходят с клавиатуры. Теперь начинаю с этого каждую проверку».<small>Павел, разработчик</small></blockquote>
+    <blockquote>«Мне помогла работа в паре. Пока я рисовала афишу, сосед уже собрал первую версию в браузере».<small>Лиза, иллюстратор</small></blockquote>
+  </div>
+</section>
+<section class="split" id="faq">
+  <div><div class="tag">FAQ</div><h2>Что стоит знать перед первым вечером в студии</h2><p>Для участия хватит ноутбука с браузером. Остальное подготовим вместе на месте.</p></div>
+  <div class="stack">
+    <details open name="faq"><summary>Можно прийти без опыта?</summary><p>Да. В начале ведущий покажет инструменты и раздаст заготовки. Выберите одну деталь, с которой хочется поработать.</p></details>
+    <details name="faq"><summary>Нужно участвовать во всех трёх встречах?</summary><p>Выберите любой вечер. Для каждого занятия есть стартовый макет.</p></details>
+    <details name="faq"><summary>Где проходит встреча?</summary><p>Очные занятия проходят в мастерской на Лесной, 7. Мартовский разбор цвета проводим онлайн.</p></details>
+    <details name="faq"><summary>Можно принести свой проект?</summary><p>Да, подготовьте один экран и вопрос, который хотите обсудить с группой.</p></details>
+    <details name="faq"><summary>Как попасть на показ?</summary><p>Показ проходит в конце третьей встречи. В письме укажите, что хотите выступить.</p></details>
+  </div>
+</section>
+<section id="cta">
+  <div class="end glass">
+    <div class="tag">Запись в мастерскую</div>
+    <h2>Какой экран вы хотите собрать этой весной?</h2>
+    <p>Напишите, какую встречу выбрали и что хотите попробовать. Ведущий пришлёт материалы для подготовки.</p>
+    <div class="actions"><a class="btn main" href="mailto:studio@example.org?subject=Орбита%20в%20марте">Написать в студию</a><a class="btn" href="#hero">Вернуться к началу</a></div>
+    <small>Демонстрационная страница · адрес для примера</small>
+  </div>
+</section>
 </main>
 <script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const filters = document.querySelectorAll('button');
-const meetings = document.querySelectorAll('article');
+const meetings = document.querySelectorAll('#schedule article');
 for (const filter of filters) {
   filter.onclick = () => {
     for (const button of filters) {
@@ -129,5 +355,140 @@ for (const filter of filters) {
     }
   };
 }
+
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+      entry.target.ontransitionend = event => {
+        if (event.target !== entry.target) return;
+        entry.target.classList.remove('enter','visible');
+        entry.target.ontransitionend = null;
+      };
+    }
+  }
+});
+for (const item of document.querySelectorAll('section > :not(.orbits), section > .stack > *, section > .trio > *')) {
+  item.classList.add('enter');
+  observer.observe(item);
+}
+
+for (const panel of document.querySelectorAll('details')) {
+  let effect;
+  const summary = panel.querySelector('summary');
+  const answer = panel.querySelector('p');
+  summary.onclick = event => {
+    if (reduced.matches) return;
+    event.preventDefault();
+    if (effect?.playState === "running") return;
+    const opening = !panel.open;
+    if (opening) panel.open = true;
+    const height = answer.scrollHeight + 18;
+    const frames = [{height:'0px',marginBottom:0},{height:height+'px',marginBottom:0}];
+    effect = answer.animate(opening ? frames : frames.reverse(), {duration:320,easing:'ease'});
+    effect.onfinish = () => {
+      if (!opening) panel.open = false;
+    };
+  };
+}
+
+for (const card of document.querySelectorAll('article,blockquote,.metric,.tile,.stage')) {
+  card.classList.add('reactive');
+  card.onpointerenter = event => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--entry-x', event.clientX - bounds.left + 'px');
+    card.style.setProperty('--entry-y', event.clientY - bounds.top + 'px');
+  };
+  card.onpointermove = event => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--rx', (0.5 - (event.clientY - bounds.top)/bounds.height)*8 + 'deg');
+    card.style.setProperty('--ry', ((event.clientX - bounds.left)/bounds.width - 0.5)*8 + 'deg');
+  };
+}
+
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const ring = document.querySelector('#ring');
+const trails = Array.from({length:3}, () => ({x:0,y:0}));
+let stars = [];
+let frame;
+let pointer;
+function resize() {
+  pointer = null;
+  ring.style.opacity = 0;
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  stars = Array.from({length:Math.min(115,Math.ceil(innerWidth*innerHeight/12000))}, () => ({
+    x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+    dx: Math.random()*22-11, dy: Math.random()*22-11,
+    radius: 1+Math.random()*1.6,
+    color: ['#4d8dff','#88ffe3','#a4caff','#4cf2c5','#ff906d'][Math.floor(Math.random()*5)]
+  }));
+  draw(performance.now());
+}
+function glow(x,y,r,color) {
+  const light = ctx.createRadialGradient(x,y,0,x,y,10*r);
+  light.addColorStop(0,color+'99');
+  light.addColorStop(.2,color+'4d');
+  light.addColorStop(1,color+'00');
+  ctx.fillStyle = light;
+  ctx.fillRect(x-10*r,y-10*r,20*r,20*r);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+let previous = 0;
+function draw(now) {
+  cancelAnimationFrame(frame);
+  const dt = reduced.matches ? 0 : Math.min(.05,(now-previous)/1000);
+  previous = now;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (const [index,star] of stars.entries()) {
+    star.x += dt*star.dx;
+    star.y += dt*star.dy;
+    if (star.x<0 || star.x>canvas.width) star.dx *= -1;
+    if (star.y<0 || star.y>canvas.height) star.dy *= -1;
+    for (let j=0; j<index; j++) {
+      const other = stars[j];
+      const distance = Math.hypot(other.x-star.x,other.y-star.y);
+      if (distance>138) continue;
+      ctx.strokeStyle = 'rgba(136,190,255,' + .14*(1-distance/138) + ')';
+      ctx.beginPath();
+      ctx.moveTo(star.x,star.y);
+      ctx.lineTo(other.x,other.y);
+      ctx.stroke();
+    }
+    glow(star.x,star.y,star.radius,star.color);
+  }
+  if (reduced.matches) return;
+  if (pointer) {
+    for (const [i,trail] of trails.entries()) {
+      trail.x += (pointer.x-trail.x)*(.08+i*.08);
+      trail.y += (pointer.y-trail.y)*(.08+i*.08);
+      glow(trail.x,trail.y,4-i,'#72bdff');
+    }
+  }
+  frame = requestAnimationFrame(draw);
+}
+addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  if (!pointer) for (const trail of trails) Object.assign(trail,{x:event.clientX,y:event.clientY});
+  pointer = {x:event.clientX,y:event.clientY};
+  ring.style.left = pointer.x+'px';
+  ring.style.top = pointer.y+'px';
+  ring.style.opacity = 1;
+  ring.classList.toggle('active',Boolean(event.target.closest('a,button,summary')));
+});
+document.documentElement.addEventListener('pointerleave', () => {
+  ring.style.opacity = 0;
+  pointer = null;
+});
+addEventListener('resize',resize);
+reduced.addEventListener('change',resize);
+resize();
 </script>
 </html>

@@ -17,14 +17,26 @@ The [homepage](https://sr3da.ru/) pairs oversized, tightly set headlines with tr
 
 ## Don't
 
-- Avoid the desktop heading size on narrow screens. Switch to clamp(2.5rem, 14vw, 4rem) and allow wrapping.
+- Avoid the desktop heading size on narrow screens. For long Cyrillic words try clamp(2rem, 14vw, 4rem) and allow wrapping.
 - Avoid white labels on mint or blue. Check text against the rendered panel when layering glows. The extractor evaluated zero text pairs.
 - Avoid rounding every component into a pill or treating the 2px base as a card gutter. Keep cards rectangular and group related controls more closely than sections.
 - Avoid promoting every action with a bright gradient. Reserve it for the main action in each group.
 
+## Composition and behavior
+
+Use the [live page measurements](references/sr3da-ru-design-language.md#live-page-observations) with the [offline implementation](references/demo.html). Preserve the following relationships as content changes.
+
+- Frame the page with one sticky glass navigation bar. Place a luminous sphere and two-line identity at left, five anchors in the middle and a compact mint action at right. Keep the same container edges through every section.
+- Build a balanced two-column hero. In the wider left column place a short line and tracked label, a compact multiline heading with the emphasis on its final phrase, supporting copy, paired actions and three metrics. On the right use a tall inset panel with a status row, an illustrated lead card beside three stacked cards and a two-cell footer. See `.hero`, `.stage` and `.inside` in the demo.
+- Alternate editorial splits and full-width grids. Follow the introduction with three numbered panels, a six-card grid, four numbered outcomes, a formats grid, a diagram and list beside three panels, a large media feature beside four previews, three quotations, a split FAQ and a wide closing action. Adapt the subject, quantities and copy to the brief.
+- Keep light behind the content. Layer blue and teal washes, faint grid and grain, sparse coral highlights, luminous connected particles and thin rotating rings. Use translucent fills and hairline borders so the light carries through panels. Draw graphs and network diagrams inside dark inset screens.
+- Match motion to its trigger. Use the report's timing table and the demo's `.sky`, `.orbit`, `draw`, `.enter`, `#ring` and `details` implementations. Reveal each group on entry, enlarge the cursor ring over controls, animate answer height, and keep anchor targets clear of the sticky bar.
+- At 1080px stack the copy before the stage. At 720px collapse nested grids and stack the actions. Check heading wraps, card content and all anchor destinations on a phone. Keep keyboard focus visible and suppress continuous motion, smooth scroll and delayed reveals under reduced motion.
+
+
 ## Implementation
 
-The [offline example](references/demo.html) applies the measurements to an original meetup schedule. Its orbit illustration and filters are example choices. It uses locally available fonts with Arial and generic sans-serif fallbacks.
+The [offline example](references/demo.html) applies the measurements to an original meetup schedule. Use it as a working reference for the layered background, nested dashboard, keyboard controls and responsive layouts. The filters and workshop programs are demo choices. It uses locally available fonts with Arial and generic sans-serif fallbacks.
 
 - Web — [CSS variables](references/sr3da-ru-variables.css), [Tailwind](references/sr3da-ru-tailwind.config.js), [shadcn/ui](references/sr3da-ru-shadcn-theme.css)
 - React and CSS-in-JS — [theme](references/sr3da-ru-theme.js)
