@@ -71,10 +71,13 @@
   --spacing-12: 80px;
   --radius-sm: 3px;
   --radius-md: 7px;
-  --radius-lg: 11px;
+  --radius-r11: 11px;
   --radius-xl: 16px;
   --radius-2xl: 21px;
-  --radius-full: 32px;
+  --radius-r32: 32px;
+  --radius-r37: 37px;
+  --radius-r50: 50px;
+  --radius-full: 60px;
   --animate-duration-fast: undefined;
   --animate-duration-base: undefined;
   --animate-duration-slow: undefined;

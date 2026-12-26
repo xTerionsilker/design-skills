@@ -14,12 +14,12 @@ COLORS:
   #75fb6d
   #0034f5
   #ff4545
-FONTS: [object Object], [object Object]
+FONTS: Aeroport, normalidad-ultraextended
 SPACING: 5, 8, 11, 15, 16, 18, 21, 24
 RADIUS: 3, 7, 11, 16, 21, 32
 SHADOWS: (none)
 MATERIAL LANGUAGE: flat
-VOICE: Tone: neutral · Headings: Sentence case · CTA verbs: [object Object]
+VOICE: Tone: neutral · Headings: Sentence case · CTA labels: Скачать бесплатно, Купить
 SECTIONS (in order):
 - hero — heading: "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА"
 - hero — heading: "МОВАВИКА ВИДЕО

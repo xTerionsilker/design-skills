@@ -1,7 +1,7 @@
 # Recipe: other
 Build one other component that matches this brand.
 Palette: #1a1a1a, #232323, #ffffff, #f3f3f3, #000000, #a8a8a8
-Typography: [object Object], [object Object]
+Typography: Aeroport, normalidad-ultraextended
 Material: flat
 Signals: Radius: 3, 7, 11, 16, 21, 32 · Shadows: (none)
 ## Anatomy (detected)

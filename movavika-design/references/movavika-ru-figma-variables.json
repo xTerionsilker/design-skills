@@ -618,7 +618,7 @@
           }
         },
         {
-          "name": "radius/lg",
+          "name": "radius/r11",
           "type": "FLOAT",
           "values": {
             "default": 11
@@ -639,21 +639,21 @@
           }
         },
         {
-          "name": "radius/full",
+          "name": "radius/r32",
           "type": "FLOAT",
           "values": {
             "default": 32
           }
         },
         {
-          "name": "radius/full",
+          "name": "radius/r37",
           "type": "FLOAT",
           "values": {
             "default": 37
           }
         },
         {
-          "name": "radius/full",
+          "name": "radius/r50",
           "type": "FLOAT",
           "values": {
             "default": 50

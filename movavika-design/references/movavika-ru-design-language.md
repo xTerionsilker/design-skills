@@ -184,12 +184,12 @@ body { font-size: 12.6667px; font-weight: 400; line-height: 18.3667px; }
 |-------|-------|-------|
 | sm | 3px | 1 |
 | md | 7px | 1 |
-| lg | 11px | 2 |
+| r11 | 11px | 2 |
 | lg | 16px | 24 |
 | xl | 21px | 46 |
-| full | 32px | 21 |
-| full | 37px | 6 |
-| full | 50px | 7 |
+| r32 | 32px | 21 |
+| r37 | 37px | 6 |
+| r50 | 50px | 7 |
 | full | 60px | 51 |
 
 ## CSS Custom Properties
@@ -514,8 +514,8 @@ body { font-size: 12.6667px; font-weight: 400; line-height: 18.3667px; }
 | sm | 576px | min-width |
 | md | 767px | max-width |
 | md | 768px | min-width |
-| lg | 991px | max-width |
-| lg | 992px | min-width |
+| undefined | 991px | max-width |
+| undefined | 992px | min-width |
 | 1199px | 1199px | max-width |
 | 1200px | 1200px | min-width |
 | xl | 1229px | max-width |

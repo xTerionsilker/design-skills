@@ -1,7 +1,7 @@
 Clone the design language of this landing page and build a fresh equivalent.
-Visual feel: flat. Tone: neutral · Headings: Sentence case · CTA verbs: [object Object]
+Visual feel: flat. Tone: neutral · Headings: Sentence case · CTA labels: Скачать бесплатно, Купить
 Primary palette: #1a1a1a, #232323, #ffffff, #f3f3f3, #000000.
-Typography: [object Object], [object Object].
+Typography: Aeroport, normalidad-ultraextended.
 Corner radius vocabulary: 3, 7, 11, 16, 21, 32.
 Shadow vocabulary: (none).
 Page structure:

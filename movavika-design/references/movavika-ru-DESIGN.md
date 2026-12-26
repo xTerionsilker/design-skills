@@ -105,7 +105,7 @@ Source: <https://www.movavika.ru/>.
 
 **Layout primitives:** 22 grid containers · 289 flex containers.
 
-**Breakpoints:** `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px` · `[object Object]px`
+**Breakpoints:** `max-width: 575px` · `min-width: 576px` · `max-width: 767px` · `min-width: 768px` · `max-width: 991px` · `min-width: 992px` · `max-width: 1199px` · `min-width: 1200px` · `max-width: 1229px` · `min-width: 1230px` · `min-width: 1920px`
 
 # Elevation and Depth
 
@@ -118,10 +118,13 @@ _No discrete shadow tokens detected — flat material._
 **Radius scale**
 - `sm` — `3px`
 - `md` — `7px`
-- `lg` — `11px`
+- `r11` — `11px`
 - `lg` — `16px`
 - `xl` — `21px`
-- `full` — `32px`
+- `r32` — `32px`
+- `r37` — `37px`
+- `r50` — `50px`
+- `full` — `60px`
 
 # Components
 

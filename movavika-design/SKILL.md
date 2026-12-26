@@ -1,32 +1,31 @@
 ---
 name: movavika-design
-description: "Применяй при создании и ревью лендингов, продуктовых карточек, навигации и кнопок в стиле Мовавики (Movavika). Содержит токены главной страницы www.movavika.ru и темы для CSS, Tailwind, React, shadcn/ui и Figma."
+description: "Use when building or reviewing landing pages, product cards, navigation, and buttons in the Movavika style. Includes design tokens from www.movavika.ru and exports for CSS, Tailwind, React, shadcn/ui, and Figma."
 ---
 
 # Movavika
 
-Источник — [главная страница Мовавики](https://www.movavika.ru/). Начни с [отчёта о дизайне](references/movavika-ru-design-language.md). Сверяй сочетания цветов, типографику и форму элементов с [HTML-превью](references/movavika-ru-preview.html).
+Start with the [design report](references/movavika-ru-design-language.md) extracted from the [Movavika homepage](https://www.movavika.ru/). Use the [HTML preview](references/movavika-ru-preview.html) to compare color combinations, typography, and component shapes.
 
 ## Do
 
-- Набирай основной текст Aeroport, крупные заголовки — normalidad-ultraextended. Добавляй sans-serif в конец каждого стека. Размеры и межстрочные интервалы подбирай попарно из таблицы Typography.
-- Для основного действия используй белый текст на синем #0034f5, для второго — чёрный на зелёном #75fb6d. Дополнительный синий акцент — #2373f2.
-- Разделяй группы элементов отступами и сменой фона. Выбирай интервалы из шкалы Spacing по плотности блока, например 8 px внутри группы и 16 px между группами.
-- Для крупных панелей выбирай скругление 16 или 21 px. Для вытянутых кнопок с круглыми торцами используй радиус 60 px. Сверяй вариант кнопки с [описанием компонента](references/movavika-ru-prompts/recipe-button.md).
-- Проверяй контраст текста в каждом состоянии кнопки. Оценка WCAG в отчёте охватывает только проверенные пары цветов.
+- Set body copy in Aeroport and large headings in normalidad-ultraextended. End both font stacks with sans-serif. Pair each font size with its line height from the Typography table.
+- Use white text on blue #0034f5 for primary actions and black text on green #75fb6d for secondary actions. Use #2373f2 for additional blue accents.
+- Separate groups with spacing and changes in background color. Choose values from the Spacing scale to suit the density of the layout. Start with 8 px within a group and 16 px between groups.
+- Use 16 or 21 px corners for large panels and a 60 px radius for pill buttons. Check the [button recipe](references/movavika-ru-prompts/recipe-button.md) for detected variants.
+- Check text contrast in each button state. The WCAG score covers only the color pairs tested in the report.
 
 ## Don't
 
-- Не используй широкий заголовочный шрифт для длинных абзацев.
-- Не ставь белый текст на зелёный фон #75fb6d. Сохраняй тёмную подпись при наведении.
-- Не добавляй объёмные тени для разделения карточек. На исходной странице экстрактор не обнаружил теней.
-- Не копируй значения `[object Object]` из автоматических экспортов. Бери семейства шрифтов из Typography, варианты компонентов из раздела Component Anatomy. Для повторяющихся `--radius-lg` и `--radius-full` сверяй числовые значения с Border Radii.
+- Don't use the wide display font for long paragraphs.
+- Don't place white text on #75fb6d. Keep the label dark on hover.
+- Don't use heavy shadows to separate cards. The extractor detected no shadows on the homepage.
 
-## Файлы для реализации
+## Implementation files
 
-Выбери нужный формат в `references/` по префиксу `movavika-ru-`.
+Choose the export for your target platform.
 
-- [Токены DTCG](references/movavika-ru-design-tokens.json) и [переменные CSS](references/movavika-ru-variables.css)
-- [Tailwind v3](references/movavika-ru-tailwind.config.js) и [Tailwind v4](references/movavika-ru-tailwind-v4.css)
-- [React](references/movavika-ru-theme.js), [shadcn/ui](references/movavika-ru-shadcn-theme.css) и [Figma](references/movavika-ru-figma-variables.json)
-- [Анимации](references/movavika-ru-motion-tokens.json) и [градиенты](references/movavika-ru-gradients.json)
+- [DTCG tokens](references/movavika-ru-design-tokens.json) and [CSS custom properties](references/movavika-ru-variables.css)
+- [Tailwind v3](references/movavika-ru-tailwind.config.js) and [Tailwind v4](references/movavika-ru-tailwind-v4.css)
+- [React](references/movavika-ru-theme.js), [shadcn/ui](references/movavika-ru-shadcn-theme.css), and [Figma](references/movavika-ru-figma-variables.json)
+- [Motion tokens](references/movavika-ru-motion-tokens.json) and [gradients](references/movavika-ru-gradients.json)

@@ -128,8 +128,12 @@ export const theme = {
   "radii": {
     "sm": "3px",
     "md": "7px",
+    "r11": "11px",
     "lg": "16px",
     "xl": "21px",
+    "r32": "32px",
+    "r37": "37px",
+    "r50": "50px",
     "full": "60px"
   },
   "shadows": {},

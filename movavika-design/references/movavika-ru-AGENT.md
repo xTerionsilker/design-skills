@@ -44,8 +44,8 @@ Extracted by designlang on 2026-12-26.
 
 ## Component anatomy
 
-- button     variants: [object Object] · [object Object] · [object Object]  ·  slots: true · true · false
-- card       variants: [object Object]  ·  slots: false · false · true · false
+- button     variants: default (80) · primary (20) · secondary (5)  ·  slots: label, icon
+- card       variants: default (18)  ·  slots: media
 
 ## Accessibility
 
