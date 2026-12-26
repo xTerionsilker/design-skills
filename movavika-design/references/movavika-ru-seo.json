@@ -1,0 +1,69 @@
+{
+  "openGraph": {},
+  "twitter": {},
+  "description": "Movavi → теперь Мовавика — те же удобные программы для работы с видео, фото и аудио — Официальный сайт",
+  "canonical": null,
+  "themeColor": null,
+  "viewport": "width=device-width, initial-scale=1.0",
+  "favicons": [
+    {
+      "rel": "icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/favicons/2100998/favicon.ico",
+      "sizes": "32x32",
+      "type": ""
+    },
+    {
+      "rel": "icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/favicons/2100998/favicon.svg",
+      "sizes": "",
+      "type": "image/svg+xml"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/apple-touch-icon-mvk.png",
+      "sizes": "180x180",
+      "type": ""
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/apple-touch-icon-mvk-152x152.png",
+      "sizes": "152x152",
+      "type": ""
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/apple-touch-icon-mvk-120x120.png",
+      "sizes": "120x120",
+      "type": ""
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/apple-touch-icon-mvk-76x76.png",
+      "sizes": "76x76",
+      "type": ""
+    },
+    {
+      "rel": "apple-touch-icon",
+      "href": "https://cdn.staticont.net/movavikasite/production/apple-touch-icon-mvk-60x60.png",
+      "sizes": "60x60",
+      "type": ""
+    }
+  ],
+  "manifest": null,
+  "structuredData": [
+    {
+      "type": "Thing",
+      "name": null,
+      "sample": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"name\":\"Мовавика\",\"brand\":\"Мовавика\",\"legalName\":\"ООО «ВидеоСофт»\",\"url\":\"https://www.movavika.ru/\",\"logo\":\"https://cdn.staticont.net/page_type/0002/59/46cf37e5b92018f0f20b2c4e67fef02934d0d9de.webp\",\"image\":\"https://cdn.staticont.net/page_type/0002/59/46cf37e5b92018f0f20b2c4e67fef02934d0d9de.webp\",\"address\":{\"@type\":\"PostalAddress\""
+    }
+  ],
+  "score": {
+    "hasOg": false,
+    "hasTwitter": false,
+    "hasDescription": true,
+    "hasCanonical": false,
+    "hasStructuredData": true,
+    "hasFavicon": true,
+    "hasThemeColor": false
+  }
+}

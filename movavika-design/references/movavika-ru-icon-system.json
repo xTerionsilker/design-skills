@@ -1,0 +1,208 @@
+{
+  "library": "heroicons-solid",
+  "confidence": 0.55,
+  "alternates": [
+    {
+      "id": "material",
+      "score": 0.4
+    }
+  ],
+  "stats": {
+    "count": 36,
+    "strokeOnly": 0,
+    "fillOnly": 36,
+    "mixed": 0,
+    "avgStrokeWidth": 0,
+    "gridDistribution": {
+      "24": 20,
+      "32": 5
+    },
+    "roundedCapsFraction": 0
+  },
+  "signals": [
+    "fillDominant",
+    "grid24"
+  ],
+  "icons": [
+    {
+      "class": "v-icon movavika-logo-icon _scale-to-fit header-logo",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon menu-arrow-down-icon _scale-to-fit hoverable direction-icon _down",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon menu-arrow-down-icon _scale-to-fit hoverable direction-icon _down",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon r-enter_24-icon _scale-to-fit header-button-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon cross-icon _scale-to-fit",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon mvk-video-suite-icon logo-product-icon",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon r-arrow-right_24-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon r-flame_24-icon _scale-to-fit tab-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon quote-icon _scale-to-fit fw",
+      "grid": 32,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon quote-icon _scale-to-fit fw",
+      "grid": 32,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon quote-icon _scale-to-fit fw",
+      "grid": 32,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon quote-icon _scale-to-fit fw",
+      "grid": 32,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon windows-icon _scale-to-fit prepend-icon",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon movavika-logo-icon lh",
+      "grid": null,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon vk-icon _scale-to-fit",
+      "grid": 32,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon youtube-icon _scale-to-fit",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    },
+    {
+      "class": "v-icon telegram-icon _scale-to-fit",
+      "grid": 24,
+      "strokeWidth": null,
+      "style": "fill"
+    }
+  ]
+}

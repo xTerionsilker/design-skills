@@ -1,0 +1,614 @@
+{
+  "pageIntent": {
+    "type": "landing",
+    "confidence": 0.45,
+    "path": "/",
+    "title": "Скачать видеоредактор на русском и другие программы Мовавика 2026 - официальный сайт | Movavi Video Editor",
+    "description": "Movavi → теперь Мовавика — те же удобные программы для работы с видео, фото и аудио — Официальный сайт",
+    "signals": [
+      {
+        "kind": "url",
+        "type": "landing",
+        "weight": 0.45,
+        "detail": "root-path"
+      }
+    ],
+    "alternates": [],
+    "needsSmart": true
+  },
+  "sectionRoles": {
+    "sections": [
+      {
+        "index": 0,
+        "tag": "header",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 63.328125
+        },
+        "buttonCount": 12,
+        "cardCount": 14,
+        "slots": {
+          "ctaCount": 12,
+          "lede": "ВИДЕО\nХИТ\nВСЕ ПРОГРАММЫ\nМАГАЗИН\nПОДДЕРЖКА\nИНСТРУКЦИИ\nДЛЯ РАБОТЫ"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 1,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 63.328125
+        },
+        "buttonCount": 12,
+        "cardCount": 14,
+        "slots": {
+          "ctaCount": 12,
+          "lede": "ВИДЕО\nХИТ\nВСЕ ПРОГРАММЫ\nМАГАЗИН\nПОДДЕРЖКА\nИНСТРУКЦИИ\nДЛЯ РАБОТЫ"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 2,
+        "tag": "main",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА",
+        "bounds": {
+          "x": 0,
+          "y": 63.328125,
+          "w": 1280,
+          "h": 7806.046875
+        },
+        "buttonCount": 169,
+        "cardCount": 62,
+        "slots": {
+          "heading": "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА",
+          "subheadings": [
+            "МОВАВИКА ВИДЕО\n",
+            "ШАБЛОНЫ ДЛЯ ЛЮБОГО СЛУЧАЯ",
+            "Влоги и соцсети",
+            "Семейные видео"
+          ],
+          "ctaCount": 169,
+          "lede": "Мы используем файлы cookie, чтобы улучшить качество наших сервисов. Продолжая пользоваться сайтом, вы соглашаетесь на их использование в соответствии с нашей Политикой конфиденциальности Мовавика."
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 3,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 58.65625
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 7
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 4,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 63.328125,
+          "w": 1280,
+          "h": 463.984375
+        },
+        "buttonCount": 11,
+        "cardCount": 6,
+        "slots": {
+          "ctaCount": 11,
+          "lede": "НОВАЯ МОВАВИКА СУПЕРВИДЕО 2027"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 5,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА",
+        "bounds": {
+          "x": 0,
+          "y": 527.3125,
+          "w": 1280,
+          "h": 525.890625
+        },
+        "buttonCount": 32,
+        "cardCount": 1,
+        "slots": {
+          "heading": "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА",
+          "ctaCount": 32
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 6,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "МОВАВИКА ВИДЕО\n",
+        "bounds": {
+          "x": 0,
+          "y": 1053.203125,
+          "w": 1280,
+          "h": 1922.625
+        },
+        "buttonCount": 47,
+        "cardCount": 28,
+        "slots": {
+          "heading": "МОВАВИКА ВИДЕО\n",
+          "ctaCount": 47,
+          "lede": "ЧТО ВНУТРИ КАЖДОЙ ПРОГРАММЫ"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 7,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "ШАБЛОНЫ ДЛЯ ЛЮБОГО СЛУЧАЯ",
+        "bounds": {
+          "x": 0,
+          "y": 2975.828125,
+          "w": 1280,
+          "h": 233.453125
+        },
+        "buttonCount": 6,
+        "cardCount": 5,
+        "slots": {
+          "heading": "ШАБЛОНЫ ДЛЯ ЛЮБОГО СЛУЧАЯ",
+          "ctaCount": 6,
+          "lede": "ШАБЛОНЫ ДЛЯ ЛЮБОГО СЛУЧАЯ\nПопулярные\nВлог\nСемья\nБизнес\nОбразование"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 8,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 3209.28125,
+          "w": 1280,
+          "h": 768.765625
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "lede": "Влоги и соцсети"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 9,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Влоги и соцсети",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Влоги и соцсети",
+          "ctaCount": 7,
+          "lede": "Влоги и соцсетиВидео с повседневной рутиной, путешествие, обзор игры или рецепт – у нас уже есть стильный шаблон для чего угодно. Собирайте трендовые ролики, на которые хочется поставить лайк!Скачать бесплатноКупить"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 10,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Семейные видео",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Семейные видео",
+          "ctaCount": 7,
+          "lede": "Семейные видеоБольше не нужно долго сидеть над монтажом видео со свадьбы, дня рождения или семейной поездки. Просто добавьте видео и фото в шаблон, который понравился – получится классный ролик, где уже подобраны переходы и музыка. Близкие точно оценят!Скачать бесплатноКупить"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 11,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Работа и бизнес",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Работа и бизнес",
+          "ctaCount": 7,
+          "lede": "Работа и бизнесВыберите готовую основу для рекламы, презентации или обзора продукта. Заменить текст, подстроить цвета и вставить логотип можно за пару кликов – и вот у вас готово стильное видео для команды или клиентов.Скачать бесплатноКупить"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 12,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "Обучающие видео",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "heading": "Обучающие видео",
+          "ctaCount": 7,
+          "lede": "Обучающие видеоСоберите урок, который приятно смотреть до конца. В шаблонах уже есть «картинка в картинке», подписи и аккуратная структура – вам остаётся добавить свои материалы.Скачать бесплатноКупить"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 13,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 3978.046875,
+          "w": 1280,
+          "h": 362.640625
+        },
+        "buttonCount": 10,
+        "cardCount": 2,
+        "slots": {
+          "ctaCount": 10,
+          "lede": "МОВАВИКА ШАБЛОНЫ"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 14,
+        "tag": "section",
+        "role": "hero",
+        "subrole": null,
+        "confidence": 0.4,
+        "heading": "МОВАВИКА ИДЕИ – ЧТОБЫ ВСЕГДА БЫЛО, ЧТО МОНТИРОВАТЬ",
+        "bounds": {
+          "x": 0,
+          "y": 4340.6875,
+          "w": 1280,
+          "h": 1462.609375
+        },
+        "buttonCount": 10,
+        "cardCount": 2,
+        "slots": {
+          "heading": "МОВАВИКА ИДЕИ – ЧТОБЫ ВСЕГДА БЫЛО, ЧТО МОНТИРОВАТЬ",
+          "ctaCount": 10
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 15,
+        "tag": "section",
+        "role": "feature-grid",
+        "subrole": null,
+        "confidence": 0.8,
+        "heading": "ПОНЯТНЫЕ ФУНКЦИИ\nДЛЯ КРАСИВЫХ ВИДЕО",
+        "bounds": {
+          "x": 0,
+          "y": 5803.296875,
+          "w": 1280,
+          "h": 619.90625
+        },
+        "buttonCount": 0,
+        "cardCount": 18,
+        "slots": {
+          "heading": "ПОНЯТНЫЕ ФУНКЦИИ\nДЛЯ КРАСИВЫХ ВИДЕО"
+        },
+        "needsSmart": false
+      },
+      {
+        "index": 16,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 6423.203125,
+          "w": 1280,
+          "h": 157.015625
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 7,
+          "lede": "Скачать бесплатно\nВерсия для Mac"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 17,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": "НАС ЛЮБЯТ БОЛЬШЕ 10 МИЛЛИОНОВ ЧЕЛОВЕК",
+        "bounds": {
+          "x": 0,
+          "y": 6580.21875,
+          "w": 1280,
+          "h": 680
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {
+          "heading": "НАС ЛЮБЯТ БОЛЬШЕ 10 МИЛЛИОНОВ ЧЕЛОВЕК"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 18,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 7260.21875,
+          "w": 1280,
+          "h": 157.015625
+        },
+        "buttonCount": 7,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 7,
+          "lede": "Скачать бесплатно\nВерсия для Mac"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 19,
+        "tag": "section",
+        "role": "content",
+        "subrole": null,
+        "confidence": 0.3,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 7417.234375,
+          "w": 1280,
+          "h": 452.140625
+        },
+        "buttonCount": 3,
+        "cardCount": 0,
+        "slots": {
+          "ctaCount": 3,
+          "lede": "ПОДПИШИТЕСЬ И ПОЛУЧАЙТЕ СКИДКИ, СОВЕТЫ ПО МОНТАЖУ И ИДЕИ ДЛЯ КОНТЕНТА"
+        },
+        "needsSmart": true
+      },
+      {
+        "index": 20,
+        "tag": "footer",
+        "role": "footer",
+        "subrole": null,
+        "confidence": 0.95,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 7869.375,
+          "w": 1280,
+          "h": 10
+        },
+        "buttonCount": 0,
+        "cardCount": 7,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 21,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 90.65625,
+          "y": 7930.390625,
+          "w": 258.671875,
+          "h": 309.234375
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 22,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 370.65625,
+          "y": 7930.390625,
+          "w": 258.671875,
+          "h": 274.875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 23,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 24,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 650.65625,
+          "y": 7930.390625,
+          "w": 258.671875,
+          "h": 274.875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 25,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 930.65625,
+          "y": 7930.390625,
+          "w": 258.671875,
+          "h": 171.796875
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      },
+      {
+        "index": 26,
+        "tag": "nav",
+        "role": "nav",
+        "subrole": null,
+        "confidence": 0.9,
+        "heading": null,
+        "bounds": {
+          "x": 90.65625,
+          "y": 8319.609375,
+          "w": 1098.6875,
+          "h": 14.5
+        },
+        "buttonCount": 0,
+        "cardCount": 0,
+        "slots": {},
+        "needsSmart": false
+      }
+    ],
+    "counts": {
+      "nav": 9,
+      "content": 13,
+      "hero": 3,
+      "feature-grid": 1,
+      "footer": 1
+    },
+    "readingOrder": [
+      "nav",
+      "nav",
+      "nav",
+      "content",
+      "content",
+      "content",
+      "content",
+      "nav",
+      "content",
+      "content",
+      "hero",
+      "hero",
+      "content",
+      "content",
+      "content",
+      "hero",
+      "feature-grid",
+      "content",
+      "content",
+      "content",
+      "content",
+      "footer",
+      "nav",
+      "nav",
+      "nav",
+      "nav",
+      "nav"
+    ]
+  }
+}

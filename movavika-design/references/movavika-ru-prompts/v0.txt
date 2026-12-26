@@ -1,0 +1,31 @@
+Build a landing page with this exact visual language.
+COLORS:
+  #1a1a1a
+  #232323
+  #ffffff
+  #f3f3f3
+  #000000
+  #a8a8a8
+  #d0e5ff
+  #ff0000
+  #0000ee
+  #cfcfcf
+  #767676
+  #75fb6d
+  #0034f5
+  #ff4545
+FONTS: [object Object], [object Object]
+SPACING: 5, 8, 11, 15, 16, 18, 21, 24
+RADIUS: 3, 7, 11, 16, 21, 32
+SHADOWS: (none)
+MATERIAL LANGUAGE: flat
+VOICE: Tone: neutral · Headings: Sentence case · CTA verbs: [object Object]
+SECTIONS (in order):
+- hero — heading: "УДОБНЫЕ ПРОГРАММЫ ДЛЯ КЛАССНОГО КОНТЕНТА"
+- hero — heading: "МОВАВИКА ВИДЕО
+"
+- hero — heading: "МОВАВИКА ИДЕИ – ЧТОБЫ ВСЕГДА БЫЛО, ЧТО МОНТИРОВАТЬ"
+- feature-grid — heading: "ПОНЯТНЫЕ ФУНКЦИИ
+ДЛЯ КРАСИВЫХ ВИДЕО"
+- footer
+Use Tailwind. Match these tokens exactly. Keep the material language consistent.

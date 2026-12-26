@@ -1,0 +1,19 @@
+/* shadcn/ui Theme — extracted from https://www.movavika.ru/ */
+/* Paste into your globals.css */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 14%;
+    --primary: 227 100% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 117 95% 71%;
+    --secondary-foreground: 0 0% 0%;
+    --accent: 217 89% 54%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 0 0% 31%;
+    --muted-foreground: 0 0% 10%;
+    --border: 0 0% 0%;
+    --radius: 7px;
+  }
+}

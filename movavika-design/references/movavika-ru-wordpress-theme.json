@@ -1,0 +1,188 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "primary",
+          "color": "#0034f5",
+          "name": "Primary"
+        },
+        {
+          "slug": "secondary",
+          "color": "#75fb6d",
+          "name": "Secondary"
+        },
+        {
+          "slug": "accent",
+          "color": "#2373f2",
+          "name": "Accent"
+        },
+        {
+          "slug": "neutral-1",
+          "color": "#1a1a1a",
+          "name": "Neutral 1"
+        },
+        {
+          "slug": "neutral-2",
+          "color": "#232323",
+          "name": "Neutral 2"
+        },
+        {
+          "slug": "neutral-3",
+          "color": "#ffffff",
+          "name": "Neutral 3"
+        },
+        {
+          "slug": "neutral-4",
+          "color": "#f3f3f3",
+          "name": "Neutral 4"
+        },
+        {
+          "slug": "neutral-5",
+          "color": "#000000",
+          "name": "Neutral 5"
+        },
+        {
+          "slug": "bg-ffffff",
+          "color": "#ffffff",
+          "name": "Background #ffffff"
+        },
+        {
+          "slug": "bg-2373f2",
+          "color": "#2373f2",
+          "name": "Background #2373f2"
+        },
+        {
+          "slug": "bg-f3f3f3",
+          "color": "#f3f3f3",
+          "name": "Background #f3f3f3"
+        }
+      ],
+      "gradients": [
+        {
+          "slug": "gradient-1",
+          "gradient": "linear-gradient(113deg, rgb(45, 53, 255) 16.17%, rgb(23, 128, 255) 49.14%, rgb(13, 181, 255) 74.28%, rgb(12, 237, 170) 95.37%)",
+          "name": "Gradient 1"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Aeroport",
+          "slug": "aeroport",
+          "name": "Aeroport"
+        },
+        {
+          "fontFamily": "normalidad-ultraextended",
+          "slug": "normalidad-ultraextended",
+          "name": "normalidad-ultraextended"
+        }
+      ],
+      "fontSizes": [
+        {
+          "size": "53.3333px",
+          "slug": "size-53.3333",
+          "name": "53.3333px"
+        },
+        {
+          "size": "24.6667px",
+          "slug": "size-24.6667",
+          "name": "24.6667px"
+        },
+        {
+          "size": "20.6667px",
+          "slug": "size-20.6667",
+          "name": "20.6667px"
+        },
+        {
+          "size": "19px",
+          "slug": "size-19",
+          "name": "19px"
+        },
+        {
+          "size": "16.6667px",
+          "slug": "size-16.6667",
+          "name": "16.6667px"
+        },
+        {
+          "size": "16px",
+          "slug": "size-16",
+          "name": "16px"
+        },
+        {
+          "size": "13.3333px",
+          "slug": "size-13.3333",
+          "name": "13.3333px"
+        },
+        {
+          "size": "12.6667px",
+          "slug": "size-12.6667",
+          "name": "12.6667px"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "size": "5px",
+          "slug": "spacing-5",
+          "name": "5px"
+        },
+        {
+          "size": "8px",
+          "slug": "spacing-8",
+          "name": "8px"
+        },
+        {
+          "size": "11px",
+          "slug": "spacing-11",
+          "name": "11px"
+        },
+        {
+          "size": "15px",
+          "slug": "spacing-15",
+          "name": "15px"
+        },
+        {
+          "size": "16px",
+          "slug": "spacing-16",
+          "name": "16px"
+        },
+        {
+          "size": "18px",
+          "slug": "spacing-18",
+          "name": "18px"
+        },
+        {
+          "size": "21px",
+          "slug": "spacing-21",
+          "name": "21px"
+        },
+        {
+          "size": "24px",
+          "slug": "spacing-24",
+          "name": "24px"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "1920px",
+      "wideSize": "1400px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#ffffff",
+      "text": "#232323"
+    },
+    "typography": {
+      "fontSize": "12.6667px",
+      "lineHeight": "18.3667px",
+      "fontFamily": "Aeroport"
+    },
+    "spacing": {}
+  }
+}
