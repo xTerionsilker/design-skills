@@ -550,7 +550,7 @@
     },
     "shadow": {
       "elevated": {
-        "$value": "{primitive.shadow.sh0}",
+        "$value": "0px 0px 0px 0px transparent",
         "$type": "shadow"
       }
     }

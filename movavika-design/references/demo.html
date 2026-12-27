@@ -77,7 +77,7 @@
     color: white;
     font-size: clamp(11px, 1vw, 14px);
   }
-  .viewer { overflow: hidden; border-radius: 7px; aspect-ratio: 1.92; background: black }
+  .viewer { overflow: hidden; border-radius: 7px; aspect-ratio: 16/9; background: black }
   .viewer img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.35) }
   .toolbar { padding: 2% 1%; gap: 11px }
   .toolbar button { display: grid; place-items: center; width: 2em; height: 2em }
@@ -172,6 +172,110 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important }
   }
+  /* Product spread */
+  body { width:100%; overflow-x:hidden; color:#252525 }
+  header,footer,#tools,#faq,.showcase { width:min(86%,1240px); margin:auto }
+  header { min-height:71px; padding:0; font-size:14px; text-transform:uppercase }
+  .brand { font:900 19px Arial; letter-spacing:2px }
+  header .pill,.showcase .pill,.sticky .pill { background:linear-gradient(110deg,#3030fc,#00dbbe);color:white }
+  .notice { background:#d1d1d1;text-align:center;padding:6px 5%;font-size:12px }
+  .notice button { float:right;font-size:18px;line-height:16px }
+  .hero { width:min(97.5%,1510px);margin:7px auto 0;background:#2571f1;color:white;
+    padding:0;grid-template-columns:42.4% 57.6%;border-radius:60px;text-align:left;gap:0 }
+  .intro { padding:32px 5% 32px 14% }
+  h1.wide,h2.wide,.showcase h3 { font:900 28px/1.23 normalidad-ultraextended,Arial,sans-serif;
+    text-transform:uppercase;letter-spacing:-.03em;width:69%;transform:scaleX(1.45);transform-origin:left }
+  h2.wide { max-width:556px;margin:auto;text-align:center;transform-origin:center }
+  .intro p,.intro ul { font:15px/21px Aeroport,Arial,sans-serif;margin:22px 0 34px }
+  .intro ul { padding-left:22px;list-style:disc }
+  .intro li { margin:8px 0;padding-left:4px }
+  .actions { justify-content:start;gap:18px }
+  .pill { min-height:54px;font:bold 15px Aeroport,Arial,sans-serif;transition:background .3s,color .3s }
+  .actions .pill { background:#75fb6d;color:black;min-width:200px }
+  .actions .green { background:transparent;border:1px solid white;color:white;min-width:135px }
+  .actions .pill:hover,.pill:hover { background:#0034f5;color:white }
+  .stage { margin:0;width:100%;transform:none;border-radius:40px;overflow:hidden;background:#cafffb }
+  .editor { padding:0;border:0;box-shadow:none }
+  .viewer { aspect-ratio:16/9 }
+  .burst,.cut { display:none }
+  .toolbar,.timeline { position:absolute;bottom:0;left:0;width:100%;background:#151525;opacity:0;transition:opacity .3s }
+  .toolbar { padding:12px;z-index:1 }
+  .timeline { height:90px;margin:0 }
+  .stage:is(:hover,:focus-within) :is(.toolbar,.timeline) { opacity:1 }
+  #tools { padding:120px 0 90px;position:relative }
+  .cards { margin-top:52px;display:flex;gap:24px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none }
+  .cards .card { flex:0 0 calc((100% - 72px)/4);display:flex;flex-direction:column;background:#f3f3f3;
+    border-radius:21px;padding:6px 6px 22px;gap:14px;scroll-snap-align:start }
+  .card .row { width:100%;padding:0 12px }
+  .card b { font:bold 20px Aeroport,Arial,sans-serif }
+  .card .art { order:-1;width:100%;margin:0;height:156px;border-radius:16px;overflow:hidden;background:#d3e8ff }
+  .card:nth-child(2n) .art { background:#cffafa }
+  .card:nth-child(3n) .art { background:#fde4ff }
+  .card small { padding:0 12px;font-size:15px }
+  .card .arrow { display:none }
+  .rail { position:absolute;right:-3%;top:55%;background:#ccc;border-radius:50%;width:54px;height:54px;font-size:28px }
+  .sticky { position:fixed;inset:0 0 auto;background:white;z-index:5;padding:6px 7%;display:flex;align-items:center;justify-content:space-between  }
+  [hidden] { display:none!important }
+  .back { position:fixed;right:2%;bottom:4%;background:#ddd;padding:12px;border-radius:50%;z-index:6 }
+  .inside { background:#f3f3f3;padding:88px 0;margin:0 }
+  .showcase { display:grid;grid-template-columns:58% 1fr;gap:4%;align-items:center;padding:36px;border-radius:76px;background:white;margin-top:54px }
+  .showcase:nth-child(odd) { grid-template-columns:38% 58% }
+  .showcase:nth-child(odd) img { order:1 }
+  .showcase img { width:100%;border-radius:16% 40% 24% 38%;transform:rotate(-4deg);border:12px solid #0034f5 }
+  .showcase h3 { text-decoration:underline }
+  .showcase li { margin:12px 0 }
+  .switch { display:flex;justify-content:center;flex-wrap:wrap;width:fit-content;margin:36px auto;padding:6px;border-radius:60px;background:#eee }
+  .switch button { padding:12px 18px;font-weight:bold;border-radius:60px }
+  .switch [aria-pressed=true] { background:white;color:#dc2525 }
+  .offer,#ideas { text-align:center;padding:30px;background:#f3f3f3;border-radius:40px;width:86%;margin:50px auto }
+  .offer input { padding:15px;border-radius:60px;max-width:100% }
+  #ideas img { display:block;width:min(100%,440px);margin:24px auto;border-radius:24px }
+  .menu { display:none }
+  .intro,.stage { min-width:0 }
+  .actions .pill { padding:12px 16px }
+  .stage .editor { background:transparent }
+  .stage .timeline { background:#151525 }
+  .stage .toolbar { bottom:90px }
+  .hero .actions { display:flex;flex-wrap:wrap }
+  .sticky .pill { min-height:42px }
+  .hero .pill:active { transform:translateY(1px) }
+  .switch button:active { transform:scale(.97) }
+  .cards:focus-visible { outline-offset:2px }
+  .rail.prev { left:-3% }
+  .card:focus-visible .art > * { translate:0 -8px }
+  .hero .actions .pill { min-height:54px }
+  .hero .actions .pill:focus-visible { outline:3px solid white;outline-offset:3px }
+  .intro li::marker { color:white }
+  .actions .pill:hover { background:#0027bb }
+  .switch button:focus-visible { outline:3px solid #0034f5 }
+  html { scroll-padding-top:72px }
+
+  .stage:focus-within .timeline input:focus-visible { opacity:1 }
+  @media(hover:none) {
+    .stage .toolbar,.stage .timeline { opacity:1 }
+    .stage .timeline { height:36px }
+    .stage .toolbar { bottom:36px;padding:0 6px }
+  }
+  @media(max-width:940px){
+    header { width:91%;min-height:67px }
+    header .pill,header nav { display:none }
+    .menu { display:block;font-size:26px }
+    header nav.open { display:grid;position:absolute;inset:67px 0 auto;background:white;padding:24px;z-index:8 }
+    .hero { width:100%;border-radius:0;padding:32px 4.5% 26px;grid-template-columns:100%;gap:24px }
+    .intro { padding:0 }
+    h1.wide,h2.wide,.showcase h3 { font-size:clamp(20px,6.1vw,26px);transform:scaleX(1.28);width:78%;margin-left:0 }
+    h2.wide { margin:auto }
+    .intro p,.intro ul { font-size:16px;line-height:1.45;margin:22px 0 30px }
+    .actions .pill { width:100% }
+    .actions .green { display:none }
+    .stage { border-radius:21px }
+    .cards .card { flex-basis:min(84%,300px) }
+    .showcase,.showcase:nth-child(odd) { grid-template-columns:100%;gap:26px;padding:22px;border-radius:32px }
+    .showcase:nth-child(odd) img { order:0 }
+    #tools { padding:76px 0 }
+    .sticky .pill { min-width:0;padding:8px;font-size:13px }
+  }
+  @media(prefers-reduced-motion:reduce){* {transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="top">
@@ -198,12 +302,21 @@
     <a href="#faq">Вопросы и ответы</a>
   </nav>
   <button class="pill" data-open>Открыть редактор <svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
+  <button class="menu" aria-label="Меню" aria-expanded="false">☰</button>
 </header>
+<div class="notice"><button aria-label="Закрыть" onclick="this.parentElement.remove()">×</button>Редактор работает в браузере. Все файлы остаются на вашем устройстве.</div>
+<div class="sticky" hidden>◉ КАДРИКА <button class="pill" data-open>Начать монтаж</button></div>
+<a class="back" href="#top" hidden aria-label="Наверх">↑</a>
 <main>
   <section class="hero">
     <div class="intro">
-      <h1 class="wide">Видеомонтаж<br><span class="ink">в пару кликов<svg viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q140 -4 355 8"/></svg></span></h1>
+      <h1 class="wide">Видеомонтаж<br>в пару кликов</h1>
       <p>Обрезай видео, добавляй текст и меняй цвета прямо в браузере. Бесплатно и без регистрации.</p>
+      <ul>
+        <li><b>Обрезка:</b> оставь только нужные секунды</li>
+        <li><b>Подпись:</b> напиши заголовок прямо на кадре</li>
+        <li><b>Фильтры:</b> найди свой цвет и сохрани снимок</li>
+      </ul>
       <div class="actions">
         <button class="pill" data-open>Начать монтаж <svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
         <button class="pill green" id="demo"><svg viewBox="0 0 24 24"><use href="#triangle"/></svg><span>Смотреть демо</span></button>
@@ -237,8 +350,8 @@
     </div>
   </section>
   <section id="tools">
-    <h2 class="wide">Инструменты монтажа</h2>
-    <div class="cards">
+    <h2 class="wide">Удобные инструменты для быстрого монтажа</h2>
+    <div class="cards" tabindex="0" aria-label="Инструменты">
       <button class="card" data-open="trim">
         <span class="row"><b>Обрезка видео</b><span class="arrow"><svg viewBox="0 0 24 24"><use href="#next"/></svg></span></span>
         <span class="art" aria-hidden="true">
@@ -254,6 +367,25 @@
         <span class="art" aria-hidden="true"><img class="photo" alt=""><img class="photo" alt=""></span>
       </button>
     </div>
+    <button class="rail prev" aria-label="Предыдущий инструмент" hidden>‹</button>
+    <button class="rail" aria-label="Прокрутить инструменты">›</button>
+  </section>
+  <section class="inside">
+    <h2 class="wide">Что внутри каждого инструмента</h2>
+  </section>
+  <section id="templates">
+    <h2 class="wide">Шаблоны для любого случая</h2>
+    <div class="switch" id="topics"></div>
+    <div class="showcase"><img alt="Пример кадра"><div><h3></h3><p></p><button class="pill" data-open>Начать монтаж</button></div></div>
+  </section>
+  <section class="offer">
+    <h2 class="wide">Кадрика плюс</h2>
+    <div class="switch" id="period"></div>
+    <strong id="price"></strong> <button class="pill" data-open>Попробовать</button>
+  </section>
+  <section id="ideas">
+    <h2 class="wide">Идеи для роликов</h2>
+    <button id="idea"><img alt="Следующая идея"><b></b> →</button>
   </section>
   <section id="faq">
     <h2>Вопросы и ответы</h2>
@@ -268,6 +400,12 @@
     </details>
   </section>
 </main>
+<form class="offer">
+  <h2 class="wide">Советы по монтажу</h2>
+  <p>Проверка адреса без отправки</p>
+  <input type="email" placeholder="Ваш email" aria-label="Ваш email" required>
+  <button class="pill">Проверить</button><output></output>
+</form>
 <footer>
   <a href="#top" class="brand"><svg class="mark" viewBox="0 0 40 40"><use href="#logo"/></svg>Кадрика</a>
   <span>Демо movavika-design</span>
@@ -350,7 +488,10 @@
   function tick(now) {
     seek.value = (now - start) / 1000;
     drawDemo();
-    if (seek.valueAsNumber >= 8) pause();
+    if (seek.valueAsNumber >= 8) {
+      pause();
+      if (looping) toggle();
+    }
     else animation = requestAnimationFrame(tick);
   }
   function toggle() {
@@ -362,9 +503,16 @@
     for (const icon of [play, demo]) icon.querySelector('use').setAttribute('href', '#pause');
     animation = requestAnimationFrame(tick);
   }
-  play.onclick = demo.onclick = toggle;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let looping = !reduced.matches;
+  reduced.onchange = () => {
+    looping = !reduced.matches;
+    if (reduced.matches) pause();
+    else trackScroll();
+  };
+  play.onclick = demo.onclick = () => { looping = false; toggle() };
   byId('exampleLink').onclick = () => { if (!animation) toggle() };
-  seek.oninput = () => { pause(); drawDemo() };
+  seek.oninput = () => { looping = false; pause(); drawDemo() };
   drawDemo();
 
   const dialog = document.querySelector('dialog');
@@ -475,6 +623,100 @@
     download.href = frame.toDataURL('image/png');
     download.download = 'kadrika.png';
     download.click();
+  };
+
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('nav');
+  menu.onclick = () => menu.ariaExpanded = String(nav.classList.toggle('open'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      menu.click();
+      menu.focus();
+    }
+  });
+  nav.addEventListener('click', () => { if (nav.classList.contains('open')) menu.click() });
+  const stage = byId('example');
+  dialog.addEventListener('close', () => { if (looping) trackScroll() });
+  const sticky = document.querySelector('.sticky');
+  const back = document.querySelector('.back');
+  function trackScroll() {
+    sticky.hidden = back.hidden = stage.getBoundingClientRect().bottom > 0;
+    if (!looping || dialog.open) return;
+    if (sticky.hidden && stage.getBoundingClientRect().top < innerHeight) {
+      if (!animation) toggle();
+    } else pause();
+  }
+  addEventListener('scroll', trackScroll);
+  trackScroll();
+
+  const rail = document.querySelector('.cards');
+  const descriptions = ['Выбери начало и конец сцены с точностью до секунды.', 'Добавь короткую фразу поверх своего ролика.', 'Настрой свет и насыщенность одним движением.'];
+  for (const [i,card] of [...rail.children].entries()) {
+    const row = document.createElement('article');
+    row.className = 'showcase';
+    row.innerHTML = '<img alt=""><div><h3>' + card.querySelector('b').textContent + '</h3><ul><li>' +
+      descriptions[i] + '</li><li>Проверь результат в редакторе</li><li>Сохрани кадр в PNG</li></ul><button class="pill">Попробовать</button></div>';
+    row.querySelector('img').src = i === 1 ? skate : surf;
+    row.querySelector('button').onclick = () => card.click();
+    document.querySelector('.inside').append(row);
+    const copy = document.createElement('small');
+    copy.textContent = descriptions[i];
+    card.append(copy);
+  }
+  for (const label of ['Стоп-кадр','Свой ролик','Просмотр']) {
+    const extra = rail.firstElementChild.cloneNode(true);
+    extra.querySelector('b').textContent = label;
+    extra.querySelector('small').textContent = 'Открой локальное видео и выбери лучший момент.';
+    extra.onclick = () => document.querySelector('header [data-open]').click();
+    rail.append(extra);
+  }
+  const [prev,next] = document.querySelectorAll('.rail');
+  function updateArrows() {
+    prev.hidden = rail.scrollLeft <= 1;
+    next.hidden = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+  }
+  function step(direction) {
+    rail.scrollBy({
+      left:direction * (rail.firstElementChild.offsetWidth + 24),
+      behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  rail.onscroll = updateArrows;
+  addEventListener('resize', updateArrows);
+  updateArrows();
+  function choices(group, labels, select) {
+    for (const [index,label] of labels.entries()) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.onclick = () => {
+        for (const item of group.children) item.ariaPressed = String(item === button);
+        select(index);
+      };
+      group.append(button);
+    }
+    group.firstElementChild.click();
+  }
+  const topics = ['Популярные','Влог','Семья','Бизнес','Образование'];
+  choices(byId('topics'), topics, index => {
+    const panel = document.querySelector('#templates .showcase');
+    panel.querySelector('img').src = index % 2 ? skate : surf;
+    panel.querySelector('h3').textContent = ['Лучшие моменты','Влоги и соцсети','Семейное видео','Работа и бизнес','Видео для урока'][index];
+    panel.querySelector('p').textContent = ['Начни с крупного плана волны.','Покажи трюк в движении.','Собери отпуск в один кадр.','Подпиши первый кадр названием проекта.','Останови кадр на важном шаге.'][index];
+  });
+  choices(byId('period'), ['1 месяц','1 год'], i => byId('price').textContent = i ? '2 490 ₽' : '290 ₽');
+  const idea = byId('idea');
+  let ideaIndex = 0;
+  idea.onclick = () => {
+    idea.querySelector('img').src = ideaIndex ? skate : surf;
+    idea.querySelector('b').textContent = ideaIndex ? 'Замри в прыжке' : 'Поймай волну';
+    ideaIndex = 1 - ideaIndex;
+  };
+  idea.click();
+  document.querySelector('form.offer').onsubmit = event => {
+    event.preventDefault();
+    event.target.querySelector('output').textContent = ' Адрес подходит';
   };
 </script>
 </body>
