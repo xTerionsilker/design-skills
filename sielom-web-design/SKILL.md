@@ -7,13 +7,21 @@ description: "Use when building or reviewing a responsive interface in the SIELO
 
 [Homepage](https://sielom-web.ru/) · [Design report](references/sielom-web-ru-design-language.md) · [Token preview](references/sielom-web-ru-preview.html) · [Offline workshop demo](references/demo.html)
 
+## Rebuild the homepage
+
+1. Read [entry and first viewport](references/sielom-web-ru-design-language.md#entry-and-first-viewport) before setting type. Fit a sticky double-contour capsule above a white graph-paper slide. Hide the semantic h1 visually. Draw the announcement with separate corners, ink burst, oversized compressed title, edge arrows and progress. See [.poster and move](references/demo.html#home).
+2. Decide whether visitors need a shortcut. If so, pair the short handwritten question with equal opposite actions and a dim backdrop. Implement both routes and restore focus on dismissal. Follow [motion and input](references/sielom-web-ru-design-language.md#motion-and-input) and the native dialog in the [workshop example](references/demo.html#question).
+3. Use the [scroll map](references/sielom-web-ru-design-language.md#scroll-map) for a moving team strip, outlined two-column mission, empty portfolio and three-column footer. Set the normal rhythm with a 32 px baseline and leave the drawings room to cross it. See [the double track](references/demo.html#teachers) and [the outlined spread](references/demo.html#about).
+4. At phone widths collapse the capsule to a logo and burger, shrink the poster proportionally and leave two portraits visible. Keep names legible. Switch the spread and footer to one column. Copy expand, mark, move and the reduced-motion rule from the [offline demo](references/demo.html). Preserve manual controls and one accessible set of portraits.
+5. Check [comparison and limits](references/sielom-web-ru-design-language.md#comparison-and-limits) before substituting fonts or artwork. Adapt event lettering and faces to the brief. Retain the ink ground, paper reversal, irregular underline and hard duplicate outlines.
+
 ## Do
 
 - Use the measured body stack `"Montserrat", "Segoe UI", system-ui, sans-serif` at 16px/400. Use `"Caveat", "Segoe UI", cursive` for expressive display text. The measured h1 is 56px/700 with 67.2px line height. The demo uses local fonts and falls back to Segoe UI or the browser defaults. Letter widths and wrapping vary offline.
 - Pair #111111 ink with #ffffff paper, reversing them for a filled action. Use #444444 for secondary copy. White on the #2c68f0 accent measures 4.83:1 in the semantic palette. The automated text contrast score covers three observations with two distinct pairs listed, both 18.88:1.
-- Work in 4px increments. Start with the site's 24px container padding and 48–72px section gap. For a workshop grid, try 24px gutters and a single column on narrow screens.
+- Use the 1200 px column, 32 px rules and the measured 40/48 or 28/33.6 section titles. Reserve white for the poster, portrait discs and reversed actions.
 - Follow the two measured 16px/600 button variants. Use 12px vertical and 24px horizontal padding, a 2px ink border and 12px corners. Keep the secondary action white. Reserve circles for avatars and 999px ends for switches or pills.
-- For the demo's paper cards, combine the measured 20px radius and hard 4px offset shadow. Give focused controls a visible blue outline.
+- Outline dark cards with white ink and a crisp 4 px offset. Use violet for small strokes and a visible focus ring.
 
 ## Don't
 

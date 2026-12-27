@@ -5,51 +5,170 @@
 <title>На полях · Открытые мастерские</title>
 <style>
   * { box-sizing: border-box }
-  body {
-    margin: 0;
-    color: #111;
-    font: 1rem/1.5 "Montserrat", "Segoe UI", system-ui, sans-serif;
-    background: repeating-linear-gradient(#fff 0 31px, #1111111a 31px 32px);
+  body { margin:0;background:repeating-linear-gradient(#0d0d0d 0 31px,#333 31px 32px);color:#eee;
+    font:16px/1.6 Montserrat,"Segoe UI",sans-serif }
+  main,header,footer { width:min(1200px,100% - 32px);margin:auto }
+  header, #links, .row, nav, footer { display:flex;align-items:center;justify-content:space-between;gap:12px }
+  header { position:sticky;top:16px;z-index:4;margin:16px auto 0;height:82px;padding:0 36px;
+    background:#0d0d0d;border:2px solid #ddd;border-radius:50px;transition:width .62s cubic-bezier(.25,.9,.35,1),height .62s cubic-bezier(.25,.9,.35,1) }
+  header.compact { width:min(100% - 32px,960px);height:64px }
+  header::after { content:"";position:absolute;inset:auto 3% -22px;height:20px;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0,transparent 65%,white 67% 68%,transparent 70%) 0 0/124px 18px,
+      radial-gradient(ellipse,#ec4646 3px,transparent 4px) 0 4px/62px 18px;
+    animation:blink 2s steps(4,jump-none) infinite }
+  @keyframes blink { to { filter:hue-rotate(360deg) } }
+  a { color:inherit;text-decoration:none }
+  #links a,aside a { padding:8px 12px;font-size:14px;font-weight:bold;border:2px solid transparent;border-radius:40px;transition:transform .45s cubic-bezier(.22,1,.36,1),color .35s }
+  #links a:hover,aside a:hover { color:#ba8aff;transform:rotate(-3deg) }
+  #links a.current { border-color:white;box-shadow:2px 2px;background:#222 }
+  #menu,#user { border:0;background:none;color:white;box-shadow:none;padding:6px;font-size:22px }
+  #menu { display:none }
+  aside { position:absolute;right:0;top:100%;padding:16px;background:#111;border:2px solid;border-radius:20px }
+  aside a { display:block }
+  .logo,h2,.paper,em,dialog strong,.track i { font:700 40px/1.2 Caveat,"Segoe Print","Comic Sans MS",cursive }
+  .logo { font-size:26px;font-weight:400 }
+  h1 { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%) }
+  button { font:600 16px Montserrat,Arial,sans-serif;cursor:pointer;background:white;color:#111;
+    padding:12px 24px;border:2px solid #eee;border-radius:12px;box-shadow:4px 4px #eee;
+    transition:transform .2s,box-shadow .2s }
+  button:enabled:hover { transform:translate(-2px,-2px);box-shadow:6px 6px #eee }
+  button:enabled:active { transform:translate(4px,4px);box-shadow:none }
+  button:disabled { cursor:default;opacity:.45 }
+  :focus-visible { outline:3px solid #ac74ff;outline-offset:4px }
+  .poster { margin:32px 0 48px;aspect-ratio:1.88;position:relative;background:white;color:#111;
+    background-image:linear-gradient(#1111 1px,transparent 1px),linear-gradient(90deg,#1111 1px,transparent 1px);
+    background-size:28px 28px;border:2px solid;border-radius:23px;box-shadow:4px 4px #eee;
+    display:grid;place-items:center;animation:settle .85s cubic-bezier(.33,1,.68,1) both }
+  @keyframes settle { from { opacity:0;transform:rotate(-2deg) scale(.97) } }
+  .poster svg { position:absolute;width:100%;height:100%;stroke:#111;fill:none;stroke-width:1.4 }
+  .poster small { position:absolute;top:4%;left:5%;font:bold clamp(6px,1vw,14px) Arial;letter-spacing:.2em;text-transform:uppercase }
+  .poster button:first-of-type { left:16px }
+  .poster small:last-of-type { top:90%;left:50%;transform:translateX(-50%) }
+  em { position:absolute;right:5%;top:-1%;color:#a76cff;transform:rotate(-5deg);font-size:30px }
+  .headline { text-align:center;position:relative;pointer-events:none;text-transform:uppercase }
+  .headline b { display:block;font:1000 min(8vw,114px)/1 "Arial Black",Arial,sans-serif;transform:scaleX(1.34);letter-spacing:-.06em }
+  .headline span { font:bold clamp(6px,1vw,14px) Arial;letter-spacing:.18em }
+  .poster button { position:absolute;top:calc(50% - 22px);width:44px;height:44px;background:#111;color:white;border-radius:50%;padding:0;font-size:27px }
+  .poster button:nth-of-type(2) { right:16px }
+  .poster button.freeze { left:3%;top:auto;bottom:3%;width:32px;height:32px;font-size:14px }
+  .paused :is(.track,.now,.paper),.paused header::after { animation-play-state:paused }
+  @media(prefers-reduced-motion:reduce){.freeze {display:none}}
+  .progress { position:absolute;right:2%;bottom:4%;border:5px solid #111;border-radius:40px;background:#555;display:flex;gap:5px;width:17%;overflow:hidden }
+  .progress span { height:6px;flex:1;background:#333;border-radius:8px }
+  .progress .past { background:white }
+  .progress .now { background:linear-gradient(90deg,white 50%,#333 50%);background-size:200%;animation:fill 8s linear }
+  @keyframes fill { from {background-position:100%} to {background-position:0} }
+  h2 { margin:0 auto 54px;width:fit-content;text-align:center;padding-bottom:10px }
+  h2::after { content:"";display:block;width:94%;margin:auto;border-top:4px solid #a76cff;border-radius:50%;transform:rotate(-1deg) }
+  #teachers { padding:50px 0 62px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 9% 91%,transparent) }
+  .track { display:flex;width:max-content;animation:travel 42s linear infinite;padding:8px 0 }
+  @keyframes travel { to { transform:translateX(-50%) } }
+  .track:is(:hover,:focus-within),.poster:hover .now { animation-play-state:paused }
+  .poster svg { transition:transform .28s cubic-bezier(.22,.61,.36,1) }
+  .poster:focus-visible .now { animation-play-state:paused }
+  html { scroll-behavior:smooth }
+  .track:focus-within { animation:none;transform:none }
+  #teachers:focus-within { overflow-x:auto;mask-image:none }
+  .track button { width:182px;margin:0 10px;padding:14px 0;background:#111;color:white;border-radius:20px;
+    outline:2px solid #ccc;outline-offset:-7px;transition:transform .35s }
+  .track svg { width:111px;display:block;margin:auto;border-radius:50%;background:white;stroke:#111;fill:none;stroke-width:2 }
+  .track b,.track i { display:block;margin-top:8px }
+  .track b { text-transform:uppercase;letter-spacing:2px;font-size:11px }
+  .track i { font-size:28px }
+  .track i::after { content:"";display:block;background:#ac72ff;height:2px;width:24px;margin:8px auto }
+  #about,article,dialog,footer { background:#101010;color:white;border:2px solid;border-radius:20px;box-shadow:4px 4px }
+  #about { display:grid;grid-template-columns:45% 45%;gap:10%;align-items:center;padding:64px 32px;min-height:440px }
+  #about h2 { text-align:left;margin:0 }
+  #about a { display:inline-block;margin-top:20px;text-decoration:underline }
+  .paper { text-align:center;font-size:72px;color:black;background:#fff;padding:36px 0;transform:rotate(5deg);box-shadow:8px 8px #9962f6;animation:float 11s ease-in-out infinite }
+  @keyframes float { 50% {translate:0 -10px;rotate:-3deg} }
+  #works,#schedule { text-align:center;padding:80px 0 }
+  nav { justify-content:center }
+  section,footer { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px }
+  article,footer { padding:24px;text-align:left }
+  article h2 { font-size:32px;margin:24px 0 0;text-align:left }
+  article button { width:100% }
+  [aria-pressed=true],dialog button+button { color:white;background:#111 }
+  dialog { width:min(420px,92%);text-align:center;padding:24px }
+  dialog strong { display:block;font-size:32px;line-height:1.1;margin-bottom:20px }
+  html:has(dialog[open]) { overflow:hidden }
+  dialog::backdrop { background:#000b }
+  dialog button { width:40%;margin:0 5px }
+  footer { margin-bottom:60px }
+  [id] { scroll-margin-top:114px }
+  @media(max-width:980px){
+    #links,#user { display:none }
+    #menu { display:block }
+    #links.open { display:grid;position:absolute;top:100%;left:0;right:0;background:#111;padding:14px;border:2px solid;border-radius:24px;animation:settle .45s }
+    header,header.compact { height:62px;padding:0 20px;top:10px;margin-top:10px }
+    .logo { font-size:20px }
+    .poster { margin:28px 0 46px }
+    .poster button { width:36px;height:36px;top:calc(50% - 18px) }
+    em { display:none }
+    .headline b { font-size:7vw }
+    .progress { width:32% }
+    h2 { font-size:28px;margin-bottom:46px }
+    #teachers { padding:48px 0 84px }
+    .track button { width:158px;margin:0 6px;padding:10px 0 }
+    .track i { font-size:23px }
+    section,footer,#about { grid-template-columns:100%;gap:24px }
+    #about { padding:32px 23px }
+    button { padding:12px 14px }
+    #works button { display:block;margin:16px auto }
   }
-  main { width: min(1120px, 100% - 48px); margin: 32px auto 72px }
-  header, nav, .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
-  header, .row { justify-content: space-between }
-  header { border-bottom: 2px solid; padding-bottom: 16px }
-  strong, h1, .note { font-family: "Caveat", "Segoe UI", cursive; line-height: 1.05 }
-  strong { font-size: 32px; transform: rotate(-4deg) }
-  h1 { font-size: clamp(2.4rem, 6vw, 5.2rem); margin: 0 0 16px; letter-spacing: -.02em }
-  .intro { margin: clamp(48px, 7vw, 72px) 0 40px }
-  .note { display: inline-block; color: #2c68f0; transform: rotate(-3deg) }
-  p { color: #444; margin: 0 }
-  button {
-    color: #111; background: white; border: 2px solid; border-radius: 12px;
-    font: inherit; font-weight: 600; padding: 12px 24px; cursor: pointer;
-    box-shadow: 2px 2px #111;
-  }
-  button[aria-pressed=true] { background: #111; color: white; border-color: #111 }
-  button:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px #111 }
-  button:active { transform: translate(2px, 2px); box-shadow: none }
-  button:focus-visible { outline: 3px solid #2c68f0; outline-offset: 4px }
-  section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: 24px; margin-top: 32px }
-  article { background: white; padding: 24px; border: 2px solid; border-radius: 20px; box-shadow: 4px 4px #111 }
-  time { font-weight: 700 }
-  .tag { border: 2px solid; border-radius: 999px; padding: 4px 12px; font-size: .85rem }
-  h2 { font-size: 1.65rem; line-height: 1.1; margin: 32px 0 12px }
-  article p { margin-bottom: 32px }
-  article button { width: 100% }
-  #empty { margin-top: 24px }
-  @media (max-width: 480px) {
-    button { padding: 12px 16px }
-    article { padding: 16px }
-    .note { transform: none }
+  .drawn { animation:trace .65s both }
+  .drawn > * { animation:reveal .5s .3s both }
+  @keyframes trace { from { border-color:transparent;box-shadow:none } }
+  @keyframes reveal { from { opacity:0;transform:translateY(10px) } }
+  @media(prefers-reduced-motion:reduce){
+    * { animation:none!important;transition:none!important }
+    #teachers { overflow:auto;mask-image:none }
+    .track button[aria-hidden] {display:none}
   }
 </style>
-<main>
-  <header><strong>На полях</strong><span>Суббота · 12 апреля</span></header>
-  <div class="intro">
-    <h1>Открытые <span class="note">мастерские</span></h1>
-    <p>Соберите программу на день. Материалы и инструменты выдадим в студии.</p>
+<header>
+  <a href="#home" class="logo">✎ │ НА ПОЛЯХ</a>
+  <div id="links">
+    <a href="#home">Главная</a><a href="#about">О нас</a><a href="#works">Портфолио</a>
+    <a href="#schedule">Занятия</a><a href="#teachers">Команда</a><a href="#contacts">Контакты</a>
   </div>
+  <button id="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  <button id="user" aria-label="Меню пользователя" aria-expanded="false">♙ ﹀</button>
+  <aside hidden><a href="#schedule">Расписание</a><a href="#schedule">Мой план</a></aside>
+</header>
+<main id="home">
+  <h1>Открытые мастерские «На полях»</h1>
+  <div class="poster" aria-label="Объявления" tabindex="0">
+    <small>Открытые мастерские</small>
+    <em>Тут расписание ↗</em>
+    <svg viewBox="0 0 1200 640" aria-hidden="true">
+      <path d="M470 25 626 140 737 50 725 195 943 158 827 276 990 395 757 365 811 510 657 443 650 598 532 469 375 511 418 364 204 336 360 245 302 151 448 173Z"/>
+      <path d="M0 640Q62 469 112 640M0 600Q70 570 111 624M0 565Q55 544 99 580M40 527L42 640M0 490Q38 324 89 311M0 453Q37 331 63 329M1200 310Q1196 476 1041 578M1185 389Q1161 486 1091 511"/>
+      <path stroke-dasharray="14 12" d="M1198 474Q1060 486 1022 624"/>
+    </svg>
+    <div class="headline"><b></b><span></span></div>
+    <small>Суббота · 12 апреля</small>
+    <button aria-label="Предыдущий слайд">‹</button>
+    <button aria-label="Следующий слайд">›</button>
+    <div class="progress"></div>
+  </div>
+  <div id="teachers">
+    <h2>Наши мастера</h2>
+    <div class="track"></div>
+  </div>
+  <div id="about">
+    <div><h2>Мы открываем мастерские на один день</h2>
+    <p>Соберите программу на день. Материалы и инструменты выдадим в студии.</p>
+    <a href="#schedule">Посмотреть занятия ↗</a></div>
+    <div class="paper">12<br>апреля</div>
+  </div>
+  <div id="works">
+    <h2>Работы участников</h2>
+    <button aria-label="Назад" disabled>‹</button>
+    Первая выставка откроется после занятий
+    <button aria-label="Вперёд" disabled>›</button>
+  </div>
+  <div id="schedule">
   <nav aria-label="Расписание">
     <button aria-pressed="true">Все занятия</button>
     <button aria-pressed="false">Мой план <span aria-live="polite">0</span></button>
@@ -75,7 +194,13 @@
     </article>
   </section>
   <p id="empty" role="status" hidden>План пуст. Выберите занятие во вкладке «Все занятия».</p>
+  </div>
 </main>
+<footer id="contacts"><a href="#home">Наверх ↑</a><a href="#schedule">Составить план</a><span>На полях · Суббота</span></footer>
+<dialog aria-labelledby="question">
+  <strong id="question">Вы пришли за расписанием?</strong>
+  <button>Да</button><button>Нет</button>
+</dialog>
 <script>
   const [all, plan] = document.querySelectorAll('nav button')
   const cards = document.querySelectorAll('article')
@@ -103,5 +228,130 @@
       if (card.hidden) plan.focus()
     }
   }
+  const get = id => document.getElementById(id)
+  const links = get('links')
+  const menu = get('menu')
+  const user = get('user')
+  const popup = document.querySelector('aside')
+  function expand(button, state) {
+    button.ariaExpanded = String(state)
+    if (button === menu) {
+      links.classList.toggle('open',state)
+      menu.ariaLabel = state ? 'Закрыть меню' : 'Открыть меню'
+    } else popup.hidden = !state
+  }
+  menu.onclick = () => expand(menu,menu.ariaExpanded !== 'true')
+  user.onclick = () => expand(user,popup.hidden)
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) expand(menu,false)
+    if (!user.contains(event.target)) expand(user,false)
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      for (const control of [menu,user]) {
+        if (control.ariaExpanded === 'true') {
+          expand(control,false)
+          control.focus()
+        }
+      }
+    }
+  })
+  function mark() {
+    document.querySelector('header').classList.toggle('compact',scrollY > 60)
+    const items = [...links.children]
+    const current = items.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= 150)
+      .sort((a,b) => document.querySelector(b.hash).offsetTop - document.querySelector(a.hash).offsetTop)[0]
+    for (const item of items) item.classList.toggle('current',item === (current || items[0]))
+  }
+  addEventListener('scroll',mark)
+  mark()
+  const modal = document.querySelector('dialog')
+  const promptTitle = modal.querySelector('strong')
+  const [yes,no] = modal.querySelectorAll('button')
+  yes.onclick = () => {
+    modal.close()
+    location.hash = 'schedule'
+  }
+  no.onclick = () => modal.close()
+  const masters = [['Орлова','Лена'],['Белов','Миша'],['Лунёва','Таня'],['Ким','Саша'],['Иванов','Макс'],['Зуева','Ася'],['Лебедев','Ян']]
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('drawn')
+      observer.unobserve(entry.target)
+    }
+  })
+  document.querySelectorAll('#about, #works, footer').forEach(section => observer.observe(section))
+  const track = document.querySelector('.track')
+  for (const [i,[surname,name]] of masters.entries()) {
+    const card = document.createElement('button')
+    card.ariaLabel = 'Открыть ' + surname + ' ' + name
+    card.innerHTML = '<svg viewBox="0 0 110 110" aria-hidden="true"><g transform="rotate(' + (i*5-15) + ' 55 55)"><path d="M12 114Q16 87 43 84L43 70Q25 55 33 29Q56 8 77 30L80 50Q82 65 64 74L65 85Q99 90 98 114M42 57Q45 57 45 53M63 53L64 57M48 66Q54 70 60 65"/><path d="' +
+      ['M24 96L24 36Q35 -4 73 16Q94 28 87 98M26 44L54 25 80 46M30 50H50V62H30ZM56 50H76V62H56Z','M30 49L20 24 35 28 30 9 44 14 67 5 66 14 91 8 83 21 94 25 79 46 62 25 52 41 45 31Z','M19 48H93L79 32Q53 5 31 30ZM29 41Q54 35 82 44M32 46L18 91 35 83M76 46L96 91 72 83'][i%3] + '"/></g></svg><b>' + surname + '</b><i>' + name + '</i>'
+    card.onclick = () => {
+      promptTitle.textContent = name + ' · ' + cards[i%cards.length].querySelector('h2').textContent
+      yes.textContent = 'К плану'
+      no.textContent = 'Закрыть'
+      modal.showModal()
+    }
+    track.append(card)
+  }
+  for (const card of [...track.children]) {
+    const clone = card.cloneNode(true)
+    clone.tabIndex = -1
+    clone.setAttribute('aria-hidden','true')
+    clone.onclick = () => card.click()
+    track.append(clone)
+  }
+  track.addEventListener('focusin', event => {
+    if (event.target.closest('button')) event.target.closest('button').scrollIntoView({block:'nearest',inline:'center'})
+  })
+  const poster = document.querySelector('.poster')
+  const freeze = document.createElement('button')
+  freeze.className = 'freeze'
+  freeze.textContent = 'Ⅱ'
+  freeze.ariaLabel = 'Остановить движение'
+  freeze.ariaPressed = 'false'
+  freeze.onclick = () => {
+    freeze.ariaPressed = String(document.body.classList.toggle('paused'))
+    freeze.textContent = freeze.ariaPressed === 'true' ? '▷' : 'Ⅱ'
+  }
+  poster.append(freeze)
+  const slides = [...cards].map(card => [card.querySelector('.tag').textContent,card.querySelector('h2').textContent])
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let index = 0
+  function move(delta) {
+    index = (index + delta + slides.length) % slides.length
+    poster.querySelector('b').textContent = slides[index][0]
+    poster.querySelector('span').textContent = slides[index][1]
+    poster.querySelector('.progress').innerHTML = slides.map((_,i) =>
+      '<span class="' + (i < index ? 'past' : i === index ? 'now' : '') + '"></span>').join('')
+    poster.querySelector('svg').style.transform = 'rotate(' + (index-1)*3 + 'deg)'
+  }
+  move(0)
+  poster.querySelector('.progress').onanimationend = event => {
+    if (event.animationName === 'fill' && !reduced.matches) move(1)
+  }
+  const [previous,next] = poster.querySelectorAll('button')
+  previous.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  poster.onkeydown = event => {
+    if (event.key === 'ArrowLeft') move(-1)
+    if (event.key === 'ArrowRight') move(1)
+  }
+  let startX
+  poster.ontouchstart = event => startX = event.touches[0].clientX
+  poster.ontouchend = event => {
+    const distance = startX - event.changedTouches[0].clientX
+    if (Math.abs(distance) > 40) move(Math.sign(distance))
+  }
+  popup.lastElementChild.onclick = () => plan.click()
+  popup.firstElementChild.onclick = () => all.click()
+  modal.addEventListener('close', () => {
+    promptTitle.textContent = 'Вы пришли за расписанием?'
+    yes.textContent = 'Да'
+    no.textContent = 'Нет'
+  })
+  modal.showModal()
 </script>
 </html>
